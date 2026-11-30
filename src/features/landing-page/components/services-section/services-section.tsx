@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SectionLayout } from '@/components/layout';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader } from '@/components/ui/card';
@@ -59,7 +59,7 @@ function ServiceCard({ service }: Readonly<TServiceCardProps>) {
             className={cn(buttonVariants({ size: 'sm' }), 'relative z-10 mt-auto gap-1.5')}
           >
             {service.ctaText}
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowRight aria-hidden="true" />
           </Link>
           <ServiceCardAccent />
         </CardHeader>

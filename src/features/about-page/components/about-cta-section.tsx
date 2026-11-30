@@ -3,7 +3,7 @@ import { SectionLayout } from '@/components/layout';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { resolvePublicHref } from '@/utils/public-href';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const CTA_LINKS = [
   // {
@@ -55,7 +55,7 @@ function CtaLink({ href, label, variant }: Readonly<TCtaLinkProps>) {
   return (
     <Link href={href} className={cn(buttonVariants({ variant }), 'w-full md:w-auto')}>
       {label}
-      <ArrowUpRight className="size-4" />
+      <ArrowRight className="size-4" />
     </Link>
   );
 }

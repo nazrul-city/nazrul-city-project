@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -34,7 +33,7 @@ export function HeroSection({
   eyebrow = 'প্লট, ফ্ল্যাট ও জমি',
   title = 'এমন একটি জায়গা খুঁজে নিন যা বাড়ির মতো মনে হয়।',
   description = 'স্বচ্ছ মূল্য নির্ধারণ, যাচাইকৃত দলিল এবং প্রথম পরিদর্শন থেকে হস্তান্তর পর্যন্ত একটি নির্বিঘ্ন প্রক্রিয়া। আত্মবিশ্বাসের সাথে প্রধান আবাসিক প্লট এবং প্রিমিয়াম ইউনিটে বিনিয়োগ করুন।',
-  ctaText = 'জমি ও ফ্ল্যাট দেখুন',
+  ctaText = 'জমি, প্লট ও ফ্ল্যাট দেখুন',
   ctaHref = '#services',
   propertyCard = null,
   marqueeNotice = null,
@@ -117,7 +116,6 @@ export function HeroSection({
                 )}
               >
                 <span>{ctaText}</span>
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:size-4" />
               </HeroCtaButton>
             </div>
           </div>

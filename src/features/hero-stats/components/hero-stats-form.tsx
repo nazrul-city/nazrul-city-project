@@ -87,7 +87,7 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
       return;
     }
 
-    setSuccessMessage('Hero stats saved.');
+    setSuccessMessage('হিরো পরিসংখ্যান সংরক্ষিত হয়েছে।');
   }
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
@@ -99,7 +99,7 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
       <form onSubmit={handleFormSubmit} className="flex max-w-2xl flex-col gap-6">
         <FormField
           id="hero-stats-plots-sold"
-          label="Plots sold"
+          label="বিক্রিত প্লট"
           errorId="hero-stats-plots-sold-error"
           errorMessage={errors.plotsSold?.message}
         >
@@ -116,7 +116,7 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
 
         <FormField
           id="hero-stats-happy-clients"
-          label="Happy clients"
+          label="সন্তুষ্ট গ্রাহক"
           errorId="hero-stats-happy-clients-error"
           errorMessage={errors.happyClients?.message}
         >
@@ -133,7 +133,7 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
 
         <FormField
           id="hero-stats-properties-listed"
-          label="Properties listed"
+          label="তালিকাভুক্ত সম্পত্তি"
           errorId="hero-stats-properties-listed-error"
           errorMessage={errors.propertiesListed?.message}
         >
@@ -151,8 +151,8 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
         </FormField>
 
         <p className="text-sm text-muted-foreground">
-          Enter display values as they should appear (for example ২৫০+). The years-of-experience
-          tile updates automatically from 2020 and is not editable here.
+          প্রদর্শনযোগ্য মান ঠিক যেভাবে দেখাতে চান সেভাবে লিখুন (যেমন ২৫০+)। অভিজ্ঞতার বছর ২০২০ সাল
+          থেকে স্বয়ংক্রিয়ভাবে আপডেট হয় এবং এখানে সম্পাদনযোগ্য নয়।
         </p>
 
         {formError ? (
@@ -162,7 +162,7 @@ export function HeroStatsForm({ defaultValues }: Readonly<THeroStatsFormProps>) 
         ) : null}
 
         <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving…' : 'Save stats'}
+          {isSubmitting ? 'সংরক্ষণ হচ্ছে…' : 'পরিসংখ্যান সংরক্ষণ করুন'}
         </Button>
       </form>
       <SaveSuccessDialog message={successMessage} onClose={handleSuccessClose} />

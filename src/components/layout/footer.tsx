@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { SocialIcon, type TSocialIcon } from '@/components/shared/social-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { PUBLIC_NAV_ITEMS, SITE_CONFIG } from '@/config/site';
@@ -61,7 +61,7 @@ export async function Footer({ className }: Readonly<TFooterProps>) {
           <div className="flex flex-col gap-4">
             <Link
               href="/"
-              className="group flex w-fit items-center gap-2.5 text-foreground transition-opacity hover:opacity-90"
+              className="group flex w-fit items-center gap-1 text-foreground transition-opacity hover:opacity-90"
             >
               <span className="relative size-16 shrink-0 transition-transform duration-200 group-hover:scale-105">
                 <Image
@@ -80,7 +80,7 @@ export async function Footer({ className }: Readonly<TFooterProps>) {
                 />
               </span>
               <span className="flex flex-col">
-                <span className="font-heading text-base font-bold tracking-tight text-foreground">
+                <span className="font-heading text-base font-bold text-primary">
                   {SITE_CONFIG.name}
                 </span>
                 <span className="text-xs font-semibold text-foreground">{SITE_CONFIG.tagline}</span>
@@ -93,8 +93,8 @@ export async function Footer({ className }: Readonly<TFooterProps>) {
               href="/plots"
               className={cn(buttonVariants({ size: 'sm' }), 'mt-1 w-fit gap-1.5')}
             >
-              <span>প্লট ও ফ্ল্যাট দেখুন</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <span>জমি ও প্লট দেখুন</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
 

@@ -41,13 +41,13 @@ export function UploadTeamImageForm({
     setErrorMessage(null);
 
     if (!isProjectImageFile(file)) {
-      setErrorMessage('Use a JPEG, PNG, or WebP image under 5 MB.');
+      setErrorMessage('JPEG, PNG বা WebP ফরম্যাটের ৫ MB-এর কম ছবি ব্যবহার করুন।');
       return;
     }
 
     const trimmedCaption = caption.trim();
     if (trimmedCaption.length === 0) {
-      setErrorMessage('Enter a caption before uploading.');
+      setErrorMessage('আপলোড করার আগে একটি ক্যাপশন লিখুন।');
       return;
     }
 
@@ -71,7 +71,7 @@ export function UploadTeamImageForm({
       });
       setCaption('');
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'The image could not be uploaded.';
+      const message = error instanceof Error ? error.message : 'ছবিটি আপলোড করা সম্ভব হয়নি।';
       setErrorMessage(message);
     } finally {
       setIsUploading(false);
@@ -87,13 +87,13 @@ export function UploadTeamImageForm({
     >
       <div className="flex flex-col gap-1.5">
         <label htmlFor="team-caption" className="text-base font-medium text-foreground">
-          Caption
+          ক্যাপশন
         </label>
         <Input
           id="team-caption"
           value={caption}
           onChange={handleCaptionChange}
-          placeholder="e.g. Office gathering 2024"
+          placeholder="যেমন: অফিস আড্ডা ২০২৪"
           disabled={isUploading || atMax}
           className="h-11 text-base md:text-base"
           maxLength={200}
@@ -102,18 +102,20 @@ export function UploadTeamImageForm({
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="team-photo" className="text-base font-medium text-foreground">
-          Photo
+          ফটো
         </label>
         <p className="text-sm text-muted-foreground">
-          JPEG, PNG, or WebP, max 5 MB. Enter a caption first, then pick a file — it uploads
-          immediately.{' '}
+          JPEG, PNG বা WebP, সর্বোচ্চ ৫ MB। আগে ক্যাপশন লিখুন, তারপর ফাইল বেছে নিন — সাথে সাথেই
+          আপলোড হয়।{' '}
           {atMax
-            ? `Maximum of ${MAX_TEAM_IMAGES.toString()} photos reached.`
-            : `${remainingSlots.toString()} slot${remainingSlots === 1 ? '' : 's'} remaining.`}
+            ? `সর্বোচ্চ ${MAX_TEAM_IMAGES.toString()}টি ফটো সীমায় পৌঁছে গেছে।`
+            : `আরও ${remainingSlots.toString()}টি স্লট বাকি আছে।`}
         </p>
 
         {uploadReady ? null : (
-          <p className="text-sm text-muted-foreground">Add Cloudinary settings before uploading.</p>
+          <p className="text-sm text-muted-foreground">
+            আপলোড করার আগে Cloudinary সেটিংস যোগ করুন।
+          </p>
         )}
 
         <input
@@ -127,7 +129,7 @@ export function UploadTeamImageForm({
         />
       </div>
 
-      {isUploading ? <p className="text-sm text-muted-foreground">Uploading…</p> : null}
+      {isUploading ? <p className="text-sm text-muted-foreground">আপলোড হচ্ছে…</p> : null}
 
       {errorMessage ? (
         <p role="alert" className="text-base text-destructive">

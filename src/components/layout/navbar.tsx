@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { PUBLIC_NAV_ITEMS } from '@/config/site';
+import { PUBLIC_NAV_ITEMS, SITE_CONFIG } from '@/config/site';
 import { useHideOnScrollDown } from '@/hooks/use-hide-on-scroll-down';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
@@ -110,7 +110,7 @@ export function Navbar() {
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-90"
+          className="group flex items-center gap-1 text-foreground transition-opacity hover:opacity-90"
         >
           {/* Logo image swaps automatically based on theme */}
           <span className="relative size-16 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -132,11 +132,11 @@ export function Navbar() {
             />
           </span>
           <div className="flex flex-col">
-            <span className="font-heading text-sm font-bold tracking-tight text-foreground md:text-base">
-              Nazrul City
+            <span className="font-heading text-sm font-bold text-primary md:text-base">
+              {SITE_CONFIG.name}
             </span>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <span>আমাদের সিটি, শান্তির ঘাঁটি</span>
+              <span>{SITE_CONFIG.tagline}</span>
             </div>
           </div>
         </Link>
@@ -152,7 +152,7 @@ export function Navbar() {
                 onClick={(event) => handleNavLinkClick(event, item.href)}
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
-                  'group relative px-3.5 py-2 text-sm font-medium transition-colors duration-200',
+                  'group relative px-3 py-2 text-sm font-medium transition-colors duration-200',
                   isActive
                     ? 'font-semibold text-foreground'
                     : 'text-muted-foreground hover:text-accent-foreground'
@@ -183,8 +183,8 @@ export function Navbar() {
             onClick={(event) => handleNavLinkClick(event, '#contact')}
             className={cn(buttonVariants({ size: 'sm' }), 'hidden gap-1.5 md:inline-flex')}
           >
-            <span>যোগাযোগ </span>
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>যোগাযোগ করুন</span>
+            {/* <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /> */}
           </Link>
 
           {/* Mobile Menu Button */}
@@ -249,7 +249,6 @@ export function Navbar() {
                 className={cn(buttonVariants({ size: 'lg' }), 'w-full justify-center gap-2')}
               >
                 <span>যোগাযোগ করুন</span>
-                <ArrowUpRight className="size-4" />
               </Link>
             </div>
           </div>

@@ -9,7 +9,9 @@ type TTeamImageListProps = {
 
 export function TeamImageList({ images, onMove, onDelete }: Readonly<TTeamImageListProps>) {
   if (images.length === 0) {
-    return <p className="text-sm text-muted-foreground">No photos yet. Upload one above.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">এখনো কোনো ফটো নেই। উপরে থেকে একটি আপলোড করুন।</p>
+    );
   }
 
   return (

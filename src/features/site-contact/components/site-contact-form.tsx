@@ -17,10 +17,10 @@ import {
 const FIELD_CLASS_NAME = 'h-11 w-full text-base md:text-base';
 
 const SITE_CONTACT_FORM_FIELDS = [
-  { name: 'primaryPhone', label: 'Primary phone', type: 'tel', autoComplete: 'tel' },
-  { name: 'secondaryPhone', label: 'Secondary phone', type: 'tel', autoComplete: 'tel' },
-  { name: 'whatsapp', label: 'WhatsApp number', type: 'tel', autoComplete: 'tel' },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
+  { name: 'primaryPhone', label: 'প্রধান ফোন নম্বর', type: 'tel', autoComplete: 'tel' },
+  { name: 'secondaryPhone', label: 'বিকল্প ফোন নম্বর', type: 'tel', autoComplete: 'tel' },
+  { name: 'whatsapp', label: 'হোয়াটসঅ্যাপ নম্বর', type: 'tel', autoComplete: 'tel' },
+  { name: 'email', label: 'ইমেইল ঠিকানা', type: 'email', autoComplete: 'email' },
 ] as const satisfies readonly {
   name: TSiteContactField;
   label: string;
@@ -119,7 +119,7 @@ export function SiteContactForm({ defaultValues }: Readonly<TSiteContactFormProp
       return;
     }
 
-    setSuccessMessage('Contact details saved.');
+    setSuccessMessage('যোগাযোগের তথ্য সংরক্ষিত হয়েছে।');
   }
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
@@ -140,8 +140,8 @@ export function SiteContactForm({ defaultValues }: Readonly<TSiteContactFormProp
         ))}
 
         <p className="text-sm text-muted-foreground">
-          Enter numbers in international format with the country code (for example +8801837777777).
-          The primary phone is used for every Call button on the website.
+          আন্তর্জাতিক ফরম্যাটে কান্ট্রি কোডসহ নম্বর দিন (যেমন +8801837777777)। প্রধান ফোন নম্বরটি
+          ওয়েবসাইটের সব &ldquo;কল করুন&rdquo; বাটনে ব্যবহৃত হয়।
         </p>
 
         {formError ? (
@@ -151,7 +151,7 @@ export function SiteContactForm({ defaultValues }: Readonly<TSiteContactFormProp
         ) : null}
 
         <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving…' : 'Save contact details'}
+          {isSubmitting ? 'সংরক্ষণ হচ্ছে…' : 'যোগাযোগের তথ্য সংরক্ষণ করুন'}
         </Button>
       </form>
       <SaveSuccessDialog message={successMessage} onClose={handleSuccessClose} />

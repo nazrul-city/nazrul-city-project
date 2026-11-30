@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AlertCircle, Loader2, Trash2 } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -54,31 +55,58 @@ export function DeleteAdminDialog({ account }: Readonly<TDeleteAdminDialogProps>
 
   return (
     <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
-      <AlertDialogTrigger render={<Button type="button" variant="destructive" />}>
-        Delete
+      <AlertDialogTrigger
+        render={
+          <Button
+            type="button"
+            variant="destructive"
+            size="sm"
+            className="cursor-pointer gap-1.5 text-xs font-semibold"
+          />
+        }
+      >
+        <Trash2 className="size-3.5" />
+        <span>মুছুন</span>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete this admin?</AlertDialogTitle>
+          <AlertDialogTitle>অ্যাডমিন অ্যাকাউন্ট মুছবেন?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently removes {account.name} ({account.email}). They will not be able to sign
-            in. This cannot be undone.
+            {account.name} ({account.email}) অ্যাকাউন্টটি স্থায়ীভাবে মুছে ফেলা হবে। তারা আর
+            অ্যাডমিন প্যানেলে প্রবেশ করতে পারবেন না। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।
           </AlertDialogDescription>
         </AlertDialogHeader>
+
         {errorMessage ? (
-          <p role="alert" className="text-base text-destructive">
-            {errorMessage}
-          </p>
+          <div
+            role="alert"
+            className="flex items-center gap-1.5 rounded-xl border border-destructive/20 bg-destructive/10 p-2.5 text-xs text-destructive"
+          >
+            <AlertCircle className="size-3.5 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
         ) : null}
+
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>বাতিল</AlertDialogCancel>
           <Button
             type="button"
             variant="destructive"
             disabled={isDeleting}
             onClick={handleConfirmDelete}
+            className="gap-2"
           >
-            {isDeleting ? 'Deleting…' : 'Delete admin'}
+            {isDeleting ? (
+              <>
+                <Loader2 className="size-3.5 animate-spin" />
+                <span>মুছে ফেলা হচ্ছে…</span>
+              </>
+            ) : (
+              <>
+                <Trash2 className="size-3.5" />
+                <span>অ্যাকাউন্ট মুছুন</span>
+              </>
+            )}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

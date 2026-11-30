@@ -12,8 +12,8 @@ export const siteNoticeFormSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(1, { error: 'Enter a notice message.' })
-    .max(200, { error: 'Use 200 characters or fewer.' }),
+    .min(1, { error: 'নোটিশের বার্তা লিখুন।' })
+    .max(200, { error: 'সর্বোচ্চ ২০০ অক্ষর ব্যবহার করুন।' }),
   isEnabled: z.boolean(),
 });
 

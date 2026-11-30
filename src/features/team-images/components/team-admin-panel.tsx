@@ -53,7 +53,7 @@ export function TeamAdminPanel({ images: initialImages }: Readonly<TTeamAdminPan
       ) : null}
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Current photos ({images.length})</h2>
+        <h2 className="text-lg font-semibold">বর্তমান ফটো ({images.length}টি)</h2>
         <TeamImageList images={images} onMove={handleMoveImage} onDelete={handleImageDeleted} />
       </div>
     </div>

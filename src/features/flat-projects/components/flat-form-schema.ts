@@ -29,21 +29,21 @@ const FLAT_FIELDS = [
 ] as const;
 
 export const FLAT_PROPERTY_OPTIONS = [
-  { value: 'RESIDENTIAL', label: 'Residential' },
-  { value: 'COMMERCIAL', label: 'Commercial' },
-  { value: 'BOTH', label: 'Residential and commercial' },
+  { value: 'RESIDENTIAL', label: 'আবাসিক (Residential)' },
+  { value: 'COMMERCIAL', label: 'বাণিজ্যিক (Commercial)' },
+  { value: 'BOTH', label: 'আবাসিক ও বাণিজ্যিক (Both)' },
 ] as const;
 
 export const FLAT_STATUS_OPTIONS = [
-  { value: 'AVAILABLE', label: 'Available' },
-  { value: 'RESERVED', label: 'Reserved' },
-  { value: 'SOLD', label: 'Sold' },
+  { value: 'AVAILABLE', label: 'উপলব্ধ / বুকিং চলছে (Available)' },
+  { value: 'RESERVED', label: 'সংরক্ষিত (Reserved)' },
+  { value: 'SOLD', label: 'সম্পূর্ণ বিক্রিত (Sold)' },
 ] as const;
 
 export const FLAT_CONSTRUCTION_OPTIONS = [
-  { value: 'READY', label: 'Ready' },
-  { value: 'UNDER_CONSTRUCTION', label: 'Under construction' },
-  { value: 'UPCOMING', label: 'Upcoming' },
+  { value: 'READY', label: 'প্রস্তুত (Ready)' },
+  { value: 'UNDER_CONSTRUCTION', label: 'নির্মাণাধীন (Under construction)' },
+  { value: 'UPCOMING', label: 'আসন্ন (Upcoming)' },
 ] as const;
 
 function requiredText(emptyMessage: string, max: number) {
@@ -51,56 +51,56 @@ function requiredText(emptyMessage: string, max: number) {
     .string()
     .trim()
     .min(1, { error: emptyMessage })
-    .max(max, { error: `Use ${max} characters or fewer.` });
+    .max(max, { error: `সর্বোচ্চ ${max}টি অক্ষর ব্যবহার করুন।` });
 }
 
 function optionalText(max: number) {
   return z
     .string()
     .trim()
-    .max(max, { error: `Use ${max} characters or fewer.` });
+    .max(max, { error: `সর্বোচ্চ ${max}টি অক্ষর ব্যবহার করুন।` });
 }
 
 function optionalUrl(message: string) {
   return z
     .string()
     .trim()
-    .max(2000, { error: 'Use 2000 characters or fewer.' })
+    .max(2000, { error: 'সর্বোচ্চ ২০০০টি অক্ষর ব্যবহার করুন।' })
     .refine((value) => value.length === 0 || z.string().url().safeParse(value).success, {
       error: message,
     });
 }
 
 export const flatFormSchema = z.object({
-  name: requiredText('Enter a name.', 120),
-  title: requiredText('Enter a title.', 160),
-  slug: requiredText('Enter a slug.', 160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    error: 'Enter a valid slug.',
+  name: requiredText('প্রকল্পের নাম লিখুন।', 120),
+  title: requiredText('প্রকল্পের শিরোনাম লিখুন।', 160),
+  slug: requiredText('স্লাগ লিখুন।', 160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    error: 'সঠিক স্লাগ লিখুন (শুধুমাত্র ছোট হাতের ইংরেজি ও হাইফেন, যেমন: lake-view-flat)।',
   }),
   propertyType: z.enum(['RESIDENTIAL', 'COMMERCIAL', 'BOTH'], {
-    error: 'Choose a property type.',
+    error: 'প্রপার্টির ধরন নির্বাচন করুন।',
   }),
-  address: requiredText('Enter an address.', 500),
-  district: requiredText('Enter a district.', 120),
-  description: requiredText('Enter a description.', 20000),
+  address: requiredText('ঠিকানা লিখুন।', 500),
+  district: requiredText('জেলা লিখুন।', 120),
+  description: requiredText('বিস্তারিত বিবরণ লিখুন।', 20000),
   shortIntro: optionalText(150),
   buildingTotalFloors: z
-    .number({ error: 'Enter the number of floors.' })
-    .int({ error: 'Enter the number of floors.' })
-    .min(1, { error: 'Enter the number of floors.' })
-    .max(200, { error: 'Enter 200 floors or fewer.' }),
-  pricePerSqft: requiredText('Enter the price per sqft.', 120),
+    .number({ error: 'মোট তলার সংখ্যা লিখুন।' })
+    .int({ error: 'মোট তলার সংখ্যা লিখুন।' })
+    .min(1, { error: 'মোট তলার সংখ্যা লিখুন।' })
+    .max(200, { error: 'সর্বোচ্চ ২০০ তলা পর্যন্ত গ্রহণযোগ্য।' }),
+  pricePerSqft: requiredText('প্রতি বর্গফুটের মূল্য লিখুন।', 120),
   landmark: optionalText(500),
   facilities: facilityListSchema,
   specialOffer: optionalText(200),
-  status: z.enum(['AVAILABLE', 'RESERVED', 'SOLD'], { error: 'Choose a status.' }),
+  status: z.enum(['AVAILABLE', 'RESERVED', 'SOLD'], { error: 'স্ট্যাটাস নির্বাচন করুন।' }),
   constructionStatus: z.enum(['READY', 'UNDER_CONSTRUCTION', 'UPCOMING'], {
-    error: 'Choose a construction status.',
+    error: 'নির্মাণের অবস্থা নির্বাচন করুন।',
   }),
   handoverDate: optionalText(120),
-  driveLink: optionalUrl('Enter a valid drive link.'),
+  driveLink: optionalUrl('সঠিক ড্রাইভ লিঙ্ক দিন।'),
   youtubeVideoUrl: optionalYoutubeUrlSchema,
-  mapEmbedLink: optionalUrl('Enter a valid map URL.'),
+  mapEmbedLink: optionalUrl('সঠিক গুগল ম্যাপ লিঙ্ক দিন।'),
   isFeatured: z.boolean(),
   published: z.boolean(),
   installmentFacility: optionalText(500),

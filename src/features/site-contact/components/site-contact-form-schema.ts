@@ -7,20 +7,20 @@ const INTERNATIONAL_PHONE_PATTERN = /^\+[1-9]\d{7,14}$/;
 
 function requiredPhone(emptyMessage: string) {
   return z.string().trim().min(1, { error: emptyMessage }).regex(INTERNATIONAL_PHONE_PATTERN, {
-    error: 'Use international format, for example +8801837777777.',
+    error: 'আন্তর্জাতিক ফরম্যাটে দিন, যেমন +8801837777777।',
   });
 }
 
 export const siteContactFormSchema = z.object({
-  primaryPhone: requiredPhone('Enter the primary phone number.'),
-  secondaryPhone: requiredPhone('Enter the secondary phone number.'),
-  whatsapp: requiredPhone('Enter the WhatsApp number.'),
+  primaryPhone: requiredPhone('প্রধান ফোন নম্বর দিন।'),
+  secondaryPhone: requiredPhone('বিকল্প ফোন নম্বর দিন।'),
+  whatsapp: requiredPhone('হোয়াটসঅ্যাপ নম্বর দিন।'),
   email: z
     .string()
     .trim()
-    .min(1, { error: 'Enter an email address.' })
-    .max(254, { error: 'Enter a valid email address.' })
-    .email({ error: 'Enter a valid email address.' }),
+    .min(1, { error: 'ইমেইল ঠিকানা দিন।' })
+    .max(254, { error: 'সঠিক ইমেইল ঠিকানা দিন।' })
+    .email({ error: 'সঠিক ইমেইল ঠিকানা দিন।' }),
 });
 
 export type TSiteContactFormValues = z.infer<typeof siteContactFormSchema>;
