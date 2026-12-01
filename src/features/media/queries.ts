@@ -1,8 +1,14 @@
 import 'server-only';
 
+import { logger } from '@/lib/logger';
 import { prisma } from '@/lib/prisma';
 import { MAX_FACEBOOK_REELS } from './constants';
-import { GALLERY_PAGE_LIMIT, MEDIA_PREVIEW_PHOTO_COUNT } from './constants/gallery';
+import {
+  GALLERY_MAX_PAGE_LIMIT,
+  GALLERY_PAGE_LIMIT,
+  HOME_PREVIEW_PHOTO_COUNT,
+  MEDIA_PREVIEW_PHOTO_COUNT,
+} from './constants/gallery';
 import { GALLERY_CATEGORY_VALUES } from './schemas/gallery-photo-schema';
 import type { TFacebookReel } from './types/facebook-reel';
 import type { TCategoryFilter, TGalleryCategory, TGalleryPhoto } from './types/gallery-photo';
@@ -41,11 +47,40 @@ export async function getGalleryPreviewPhotos(): Promise<readonly TGalleryPhoto[
   }
 }
 
+export type THomeMediaPreview = {
+  featuredPodcast: TPodcast | null;
+  photos: readonly TGalleryPhoto[];
+};
+
+/** Data for the Home page media overview: the top published interview and the latest photos. */
+export async function getHomeMediaPreview(): Promise<THomeMediaPreview> {
+  try {
+    const [featuredPodcast, photos] = await Promise.all([
+      prisma.podcast.findFirst({
+        where: { published: true },
+        orderBy: { orderPos: 'asc' },
+      }),
+      prisma.galleryPhoto.findMany({
+        orderBy: { createdAt: 'desc' },
+        take: HOME_PREVIEW_PHOTO_COUNT,
+      }),
+    ]);
+
+    return { featuredPodcast, photos };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown database error';
+    logger.error(`home media preview query failed: ${message}`);
+    return { featuredPodcast: null, photos: [] };
+  }
+}
+
 export type TPaginatedGalleryResult = {
   photos: readonly TGalleryPhoto[];
   totalCount: number;
   totalPages: number;
   currentPage: number;
+  /** The limit actually used, after clamping to 1..GALLERY_MAX_PAGE_LIMIT. */
+  limit: number;
   category: TCategoryFilter;
 };
 
@@ -55,7 +90,7 @@ export async function getPaginatedGalleryPhotos(options?: {
   limit?: number;
 }): Promise<TPaginatedGalleryResult> {
   const page = Math.max(1, options?.page ?? 1);
-  const limit = Math.max(1, options?.limit ?? GALLERY_PAGE_LIMIT);
+  const limit = Math.min(GALLERY_MAX_PAGE_LIMIT, Math.max(1, options?.limit ?? GALLERY_PAGE_LIMIT));
   const rawCategory = options?.category?.toUpperCase();
   const isValidCategory =
     rawCategory &&
@@ -84,6 +119,7 @@ export async function getPaginatedGalleryPhotos(options?: {
       totalCount,
       totalPages,
       currentPage: page,
+      limit,
       category,
     };
   } catch {
@@ -92,6 +128,7 @@ export async function getPaginatedGalleryPhotos(options?: {
       totalCount: 0,
       totalPages: 1,
       currentPage: page,
+      limit,
       category,
     };
   }

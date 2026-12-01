@@ -12,20 +12,15 @@ type TPhotoGallerySectionProps = {
 
 export function PhotoGallerySection({ photos }: Readonly<TPhotoGallerySectionProps>) {
   return (
-    <SectionLayout id="photo-gallery" needTopPadding aria-labelledby="gallery-heading">
-      {/* Section Header */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-8">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="h-6 w-1 rounded-full bg-primary md:h-7 md:w-1.5" aria-hidden="true" />
-            <h2 id="gallery-heading" className="font-extrabold tracking-tight text-foreground">
-              ফটোগ্যালারি
-            </h2>
-          </div>
-          <p className="mt-1 text-sm font-medium text-muted-foreground md:text-base">
-            আমাদের মাঠপর্যায়ের কার্যক্রম, দলিল হস্তান্তর ও গ্রাহকদের বাস্তব মুহূর্তসমূহ
-          </p>
-        </div>
+    <SectionLayout id="photo-gallery" aria-labelledby="gallery-heading">
+      {/* Section Header — same centered pattern as the home page sections */}
+      <div className="mb-8 md:mb-10">
+        <h2 id="gallery-heading" className="text-center text-balance">
+          ফটোগ্যালারি
+        </h2>
+        <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
+          আমাদের মাঠপর্যায়ের কার্যক্রম, দলিল হস্তান্তর ও গ্রাহকদের বাস্তব মুহূর্তসমূহ
+        </p>
       </div>
 
       {/* Interactive Category Tabs + Photo Grid + Lightbox */}
@@ -37,7 +32,7 @@ export function PhotoGallerySection({ photos }: Readonly<TPhotoGallerySectionPro
           href="/media/gallery"
           className={cn(
             buttonVariants({ variant: 'default', size: 'default' }),
-            'gap-2 font-semibold'
+            'min-h-11 gap-2 font-semibold'
           )}
         >
           <span>সকল ছবি দেখুন</span>

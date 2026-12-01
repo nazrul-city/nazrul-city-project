@@ -24,7 +24,7 @@ export function ReelsInteractiveGrid({ reels }: Readonly<TReelsInteractiveGridPr
     <>
       {/* group/reels lets siblings dim when any one card is hovered.
           [@media(hover:hover)] ensures the effect only fires on pointer devices — never on touch. */}
-      <div className="group/reels grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+      <div className="group/reels grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-5">
         {reels.map((reel) => (
           <div
             key={reel.id}

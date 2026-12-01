@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SectionLayout } from '@/components/layout';
 import { PageBreadcrumb } from '@/components/shared/page-breadcrumb';
 import { PublishedProjectCard } from '@/components/shared/published-project-card';
 import { PLOT_STATUS_OPTIONS } from '@/features/land-projects/components/plot-form-schema';
@@ -24,20 +25,20 @@ export default async function PlotsPage() {
   return (
     <div className="flex flex-col">
       <PageBreadcrumb items={PLOTS_BREADCRUMB} />
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
-        <header className="mx-auto flex max-w-prose flex-col items-center gap-2 text-center">
-          <h1>প্লট</h1>
+      <SectionLayout aria-labelledby="plots-heading">
+        <header className="mx-auto my-8 flex max-w-prose flex-col items-center gap-2 text-center md:my-10">
+          <h1 id="plots-heading">প্লট</h1>
           <p className="text-base text-muted-foreground">
             নজরুল সিটির প্রকাশিত আবাসিক প্লট প্রকল্পগুলো দেখুন। আপনার পছন্দের প্লট বেছে নিয়ে
             বিস্তারিত জানুন।
           </p>
         </header>
         {plots.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center text-muted-foreground">
-            <p className="text-sm md:text-base">এখনও কোনো প্লট প্রকাশিত হয়নি।</p>
+          <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border py-12 text-center text-muted-foreground">
+            <p className="text-base">এখনও কোনো প্লট প্রকাশিত হয়নি।</p>
           </div>
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid list-none gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {plots.map((plot, index) => (
               <li key={plot.slug}>
                 <PublishedProjectCard
@@ -56,7 +57,7 @@ export default async function PlotsPage() {
             ))}
           </ul>
         )}
-      </section>
+      </SectionLayout>
     </div>
   );
 }

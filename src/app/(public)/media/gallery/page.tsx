@@ -40,6 +40,7 @@ export default async function GalleryPage({ searchParams }: Readonly<TGalleryPag
     totalCount,
     totalPages,
     currentPage,
+    limit: effectiveLimit,
     category: currentCategory,
   } = await getPaginatedGalleryPhotos({
     category,
@@ -49,12 +50,10 @@ export default async function GalleryPage({ searchParams }: Readonly<TGalleryPag
 
   return (
     <div className="flex flex-col">
-      {/* Consistent Page Breadcrumb matching About Us, Flats, and Plots pages */}
       <PageBreadcrumb items={GALLERY_BREADCRUMB} />
 
       <SectionLayout id="dedicated-gallery" aria-labelledby="dedicated-gallery-heading">
-        {/* Header — centered style matching /flats and /plots pages */}
-        <header className="mx-auto my-8 flex max-w-prose flex-col items-center gap-2 text-center md:mb-10">
+        <header className="mx-auto my-8 flex max-w-prose flex-col items-center gap-2 text-center md:my-10">
           <h1 id="dedicated-gallery-heading">ফটোগ্যালারি</h1>
           <p className="text-base text-muted-foreground">
             নজরুল সিটির প্রকল্প পরিদর্শন, দলিল হস্তান্তর, বুকিং মুহূর্ত, গ্রাহক সন্তুষ্টি ও কর্পোরেট
@@ -68,7 +67,7 @@ export default async function GalleryPage({ searchParams }: Readonly<TGalleryPag
           totalPages={totalPages}
           currentPage={currentPage}
           currentCategory={currentCategory}
-          limit={limit}
+          limit={effectiveLimit}
         />
       </SectionLayout>
     </div>

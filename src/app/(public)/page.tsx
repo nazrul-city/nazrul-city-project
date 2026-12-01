@@ -9,15 +9,18 @@ import {
 } from '@/features/landing-page';
 import { getFeaturedHeroProject } from '@/features/landing-page/queries';
 import { getHeroStats, readYearsSinceFounding } from '@/features/hero-stats';
+import { MediaOverviewSection } from '@/features/media';
+import { getHomeMediaPreview } from '@/features/media/queries';
 import { getSiteNotice } from '@/features/site-notice/queries';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [propertyCard, marqueeNotice, heroStats] = await Promise.all([
+  const [propertyCard, marqueeNotice, heroStats, mediaPreview] = await Promise.all([
     getFeaturedHeroProject(),
     getSiteNotice(),
     getHeroStats(),
+    getHomeMediaPreview(),
   ]);
 
   const stats = buildHeroStatItems({
@@ -32,6 +35,11 @@ export default async function HomePage() {
       <ServicesSection />
 
       <HowWeWorkSection />
+
+      <MediaOverviewSection
+        featuredPodcast={mediaPreview.featuredPodcast}
+        photos={mediaPreview.photos}
+      />
 
       <FaqSection />
 

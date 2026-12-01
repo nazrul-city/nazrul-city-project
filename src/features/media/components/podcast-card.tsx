@@ -2,15 +2,84 @@
 
 import Image from 'next/image';
 import { ArrowUpRight, Play } from 'lucide-react';
+import { cva } from 'class-variance-authority';
 import { SocialIcon } from '@/components/shared/social-icon';
 import type { TPodcast } from '../types/podcast';
+
+/**
+ * `marquee` — fixed size for the scrolling strip on /media.
+ * `featured` — fills its column (Home page media overview) with larger text.
+ */
+type TPodcastCardSize = 'marquee' | 'featured';
+
+const podcastCardVariants = cva(
+  'group/card relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-card text-left shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+  {
+    variants: {
+      size: {
+        marquee: 'h-[280px] w-[290px] shrink-0 md:h-[312px] md:w-[340px]',
+        featured: 'w-full',
+      },
+    },
+    defaultVariants: { size: 'marquee' },
+  }
+);
+
+const podcastCardBodyVariants = cva('flex flex-1 flex-col justify-between', {
+  variants: {
+    size: {
+      marquee: 'gap-2 p-3.5',
+      featured: 'gap-4 p-4 md:p-5',
+    },
+  },
+  defaultVariants: { size: 'marquee' },
+});
+
+const podcastCardTitleVariants = cva(
+  'line-clamp-2 leading-snug font-bold text-foreground transition-colors group-hover/card:text-primary',
+  {
+    variants: {
+      size: {
+        marquee: 'text-xs md:text-sm',
+        featured: 'text-base md:text-lg',
+      },
+    },
+    defaultVariants: { size: 'marquee' },
+  }
+);
+
+const podcastCardPrimaryMetaVariants = cva('truncate font-semibold text-foreground', {
+  variants: {
+    size: {
+      marquee: 'text-xs leading-4',
+      featured: 'text-sm md:text-base',
+    },
+  },
+  defaultVariants: { size: 'marquee' },
+});
+
+const podcastCardSecondaryMetaVariants = cva('truncate font-medium text-muted-foreground', {
+  variants: {
+    size: {
+      marquee: 'text-[11px] leading-4',
+      featured: 'text-sm',
+    },
+  },
+  defaultVariants: { size: 'marquee' },
+});
+
+const IMAGE_SIZES: Record<TPodcastCardSize, string> = {
+  marquee: '(max-width: 767px) 290px, 340px',
+  featured: '(min-width: 1024px) 58vw, 100vw',
+};
 
 type TPodcastCardProps = {
   podcast: TPodcast;
   onSelect: (podcast: TPodcast) => void;
+  size?: TPodcastCardSize;
 };
 
-export function PodcastCard({ podcast, onSelect }: Readonly<TPodcastCardProps>) {
+export function PodcastCard({ podcast, onSelect, size = 'marquee' }: Readonly<TPodcastCardProps>) {
   const metaItems = [podcast.clientName, podcast.clientDesignation, podcast.projectName]
     .map((item) => item?.trim())
     .filter((item): item is string => Boolean(item));
@@ -18,27 +87,19 @@ export function PodcastCard({ podcast, onSelect }: Readonly<TPodcastCardProps>) 
   const primaryMeta = metaItems[0] ?? 'নজরুল সিটি পডকাস্ট';
   const secondaryMeta = metaItems.slice(1).join(' · ');
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onSelect(podcast);
-    }
-  };
+  function handleClick() {
+    onSelect(podcast);
+  }
 
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(podcast)}
-      onKeyDown={handleKeyDown}
-      className="group/card relative flex h-[280px] w-[290px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-card text-left shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:h-[312px] md:w-[340px]"
-    >
+    <button type="button" onClick={handleClick} className={podcastCardVariants({ size })}>
       {/* 16:9  Thumbnail Container */}
       <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-muted">
         <Image
           src={podcast.thumbnailUrl}
           alt={podcast.title}
           fill
-          sizes="(max-width: 767px) 290px, 340px"
+          sizes={IMAGE_SIZES[size]}
           className="object-cover transition-transform duration-500 group-hover/card:scale-105"
         />
 
@@ -64,22 +125,16 @@ export function PodcastCard({ podcast, onSelect }: Readonly<TPodcastCardProps>) 
       </div>
 
       {/* Card Content Footer — Title on top, 2-line metadata anchored at bottom */}
-      <div className="flex flex-1 flex-col justify-between gap-2 p-3.5">
+      <div className={podcastCardBodyVariants({ size })}>
         {/* Title (max 2 lines) */}
-        <h3 className="line-clamp-2 text-xs leading-snug font-bold text-foreground transition-colors group-hover/card:text-primary md:text-sm">
-          {podcast.title}
-        </h3>
+        <h3 className={podcastCardTitleVariants({ size })}>{podcast.title}</h3>
 
         {/* Bottom Footer: fixed min-height so the top divider aligns across 1-line and 2-line cards */}
         <div className="flex min-h-10 items-center justify-between gap-2 border-t border-border/60 pt-2">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs leading-4 font-semibold text-foreground">
-              {primaryMeta}
-            </p>
+            <p className={podcastCardPrimaryMetaVariants({ size })}>{primaryMeta}</p>
             {secondaryMeta ? (
-              <p className="truncate text-[11px] leading-4 font-medium text-muted-foreground">
-                {secondaryMeta}
-              </p>
+              <p className={podcastCardSecondaryMetaVariants({ size })}>{secondaryMeta}</p>
             ) : null}
           </div>
           <ArrowUpRight

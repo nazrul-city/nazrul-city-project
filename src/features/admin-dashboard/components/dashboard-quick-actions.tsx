@@ -7,10 +7,8 @@ export function DashboardQuickActions() {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 shadow-xs">
       <div className="flex items-center justify-between">
-        <h2 className="font-heading text-sm font-semibold tracking-wide text-foreground uppercase">
-          Quick actions
-        </h2>
-        <span className="text-xs text-muted-foreground">Shortcuts for frequent tasks</span>
+        <h2 className="font-heading text-sm font-semibold text-foreground">দ্রুত কাজ</h2>
+        <span className="text-xs text-muted-foreground">নিয়মিত কাজের শর্টকাট</span>
       </div>
 
       <div className="flex flex-wrap gap-2.5">
@@ -19,7 +17,7 @@ export function DashboardQuickActions() {
           className={cn(buttonVariants({ variant: 'default', size: 'sm' }), 'gap-1.5')}
         >
           <MapPinPlus aria-hidden="true" className="size-4" />
-          Add Land Project
+          জমি প্রকল্প যোগ করুন
         </Link>
 
         <Link
@@ -27,7 +25,7 @@ export function DashboardQuickActions() {
           className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'gap-1.5')}
         >
           <Building2 aria-hidden="true" className="size-4" />
-          Add Flat Project
+          ফ্ল্যাট প্রকল্প যোগ করুন
         </Link>
 
         <Link
@@ -35,7 +33,7 @@ export function DashboardQuickActions() {
           className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
         >
           <Megaphone aria-hidden="true" className="size-4" />
-          Manage Notice
+          নোটিশ পরিচালনা
         </Link>
 
         <Link
@@ -43,7 +41,7 @@ export function DashboardQuickActions() {
           className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
         >
           <BarChart3 aria-hidden="true" className="size-4" />
-          Hero Stats
+          হিরো পরিসংখ্যান
         </Link>
 
         <Link
@@ -51,7 +49,7 @@ export function DashboardQuickActions() {
           className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
         >
           <Phone aria-hidden="true" className="size-4" />
-          Website Contact
+          ওয়েবসাইট যোগাযোগ
         </Link>
       </div>
     </div>

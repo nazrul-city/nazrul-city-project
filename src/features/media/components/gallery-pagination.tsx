@@ -50,7 +50,7 @@ export function GalleryPagination({
     <nav
       role="navigation"
       aria-label="গ্যালারি পৃষ্ঠা পরিবর্তন"
-      className="mt-8 flex items-center justify-center gap-1.5 sm:gap-2 md:mt-12"
+      className="mt-8 flex items-center justify-center gap-1.5 md:mt-10 md:gap-2"
     >
       {/* Previous Page */}
       {currentPage > 1 ? (

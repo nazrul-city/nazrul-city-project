@@ -16,6 +16,7 @@ export { PodcastCard } from './components/podcast-card';
 export { PodcastVideoModal } from './components/podcast-video-modal';
 export { PodcastMarqueeInteractive } from './components/podcast-marquee-interactive';
 export { MediaCtaSection } from './components/media-cta-section';
+export { MediaOverviewSection } from './components/media-overview-section';
 
 export { MAX_FACEBOOK_REELS, FACEBOOK_REELS_PAGE_URL } from './constants';
 export {

@@ -46,7 +46,7 @@ export function GalleryCategorySelect({
   }
 
   return (
-    <div className="w-full sm:w-72">
+    <div className="w-full md:w-72">
       <Select
         items={GALLERY_CATEGORIES}
         value={currentCategory}
