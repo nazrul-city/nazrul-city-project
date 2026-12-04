@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/shared/reveal';
 import type { TCategoryFilter, TGalleryPhoto } from '../types/gallery-photo';
 import { GalleryCategorySelect } from './gallery-category-select';
 import { GalleryPagination } from './gallery-pagination';
@@ -23,7 +24,7 @@ export function DedicatedGalleryView({
   return (
     <div className="flex flex-col">
       {/* Category Filter Select & Count Row */}
-      <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-center md:justify-between">
+      <div className="mb-6 flex animate-fade-up flex-col gap-4 stagger-2 md:mb-8 md:flex-row md:items-center md:justify-between">
         <GalleryCategorySelect currentCategory={currentCategory} />
 
         {/* Results Count Summary  */}
@@ -46,17 +47,19 @@ export function DedicatedGalleryView({
           <p className="text-base">এই ক্যাটাগরিতে এখনও কোনো ছবি যুক্ত করা হয়নি।</p>
         </div>
       ) : (
-        <GalleryPhotoGrid photos={photos} />
+        <GalleryPhotoGrid photos={photos} shouldRevealPhotos />
       )}
 
       {/* Pagination Controls  */}
-      <GalleryPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        category={currentCategory}
-        limit={limit}
-        basePath="/media/gallery"
-      />
+      <Reveal>
+        <GalleryPagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          category={currentCategory}
+          limit={limit}
+          basePath="/media/gallery"
+        />
+      </Reveal>
     </div>
   );
 }

@@ -19,6 +19,7 @@ export const SITE_CONFIG = {
     facebook: 'https://www.facebook.com/nazrulcity1',
     instagram: 'https://instagram.com/nazrulcity',
     youtube: 'https://youtube.com/@nazrulcity',
+    tiktok: 'https://www.tiktok.com/@nazrulcity',
   },
 } as const;
 

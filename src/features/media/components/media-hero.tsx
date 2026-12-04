@@ -48,7 +48,7 @@ export function MediaHeroSection({ breadcrumbs }: Readonly<TMediaHeroSectionProp
           {/* Left Column: Media Badges & Headings */}
           <div className="max-w-2xl space-y-4">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-xs">
+            <div className="inline-flex animate-fade-up items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground shadow-xs">
               <span className="flex size-4 items-center justify-center rounded-full bg-primary-foreground/20">
                 <Play
                   className="size-2.5 fill-current text-primary-foreground"
@@ -65,16 +65,16 @@ export function MediaHeroSection({ breadcrumbs }: Readonly<TMediaHeroSectionProp
             </h1>
 
             {/* Subheadings */}
-            <p className="text-base font-semibold text-foreground/90 md:text-lg">
+            <p className="animate-fade-up text-base font-semibold text-foreground/90 stagger-1 md:text-lg">
               আমাদের প্রকল্প এলাকা ও গ্রাহকদের অভিজ্ঞতা
             </p>
-            <p className="text-sm font-medium tracking-wide text-muted-foreground md:text-base">
+            <p className="animate-fade-up text-sm font-medium tracking-wide text-muted-foreground stagger-2 md:text-base">
               বাস্তব মুহূর্ত · সত্যি গল্প · আগামী দিনের আস্থা
             </p>
           </div>
 
           {/* Right Column: Stylized Bengali Slogan */}
-          <div className="flex shrink-0 items-center justify-start md:justify-end">
+          <div className="flex shrink-0 animate-fade-up items-center justify-start stagger-3 md:justify-end">
             <h4 className="flex -rotate-4 flex-col font-heading text-2xl font-normal tracking-wide italic drop-shadow-xs select-none md:text-3xl lg:text-4xl">
               <span>একসাথে সুন্দর</span>
               <span className="text-primary">আগামীর পথে</span>

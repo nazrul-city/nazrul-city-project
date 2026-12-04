@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 
 const ABOUT_US_IMAGE = {
   src: '/images/about-page/about-us-section/office.jpg',
@@ -10,7 +11,7 @@ export function AboutUsSection() {
   return (
     <SectionLayout aria-labelledby="about-us-heading">
       <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
-        <div className="relative order-2 aspect-4/3 overflow-hidden rounded-md md:order-1">
+        <Reveal className="relative order-2 aspect-4/3 overflow-hidden rounded-md md:order-1">
           <Image
             src={ABOUT_US_IMAGE.src}
             alt={ABOUT_US_IMAGE.alt}
@@ -18,9 +19,9 @@ export function AboutUsSection() {
             sizes="(min-width: 768px) 36rem, 100vw"
             className="object-cover"
           />
-        </div>
+        </Reveal>
 
-        <div className="order-1 flex max-w-prose flex-col gap-4 md:order-2">
+        <Reveal className="order-1 flex max-w-prose flex-col gap-4 md:order-2">
           <p className="text-sm font-semibold tracking-wide text-primary">আমাদের সম্পর্কে</p>
           <h2 id="about-us-heading">নজরুল সিটি</h2>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -32,7 +33,7 @@ export function AboutUsSection() {
             বায়না ও ওয়ারিশ সূত্রে তাঁর। ক্রেতা জায়গা দেখেন, অফিসে কাগজ খোলেন, তারপর দাম ঠিক হয়।
             সাফ কবলা ক্রেতার নামে, আর বিক্রেতা হিসেবে থাকেন নজরুল সিটি।
           </p>
-        </div>
+        </Reveal>
       </div>
     </SectionLayout>
   );

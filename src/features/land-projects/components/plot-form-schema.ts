@@ -26,7 +26,7 @@ const PLOT_FIELDS = [
 ] as const;
 
 export const PLOT_STATUS_OPTIONS = [
-  { value: 'AVAILABLE', label: 'উপলব্ধ / বুকিং চলছে (Available)' },
+  { value: 'AVAILABLE', label: 'বুকিং চলছে (Available)' },
   { value: 'RESERVED', label: 'সংরক্ষিত (Reserved)' },
   { value: 'SOLD', label: 'সম্পূর্ণ বিক্রিত (Sold)' },
 ] as const;

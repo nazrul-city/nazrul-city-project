@@ -68,6 +68,12 @@
 
   /* Motion — Border Beam */
   --animate-border-beam: border-beam var(--border-beam-duration, 4s) linear infinite;
+
+  /* Motion — Entrance (values live in :root under "Motion tokens") */
+  --ease-out-soft: var(--motion-ease-out);
+  --animate-fade-up: fade-up var(--motion-duration-slow) var(--motion-ease-out) both;
+  --animate-slide-in-left: slide-in-left var(--motion-duration-base) var(--motion-ease-out) both;
+  --animate-slide-in-right: slide-in-right var(--motion-duration-base) var(--motion-ease-out) both;
 }
 
 @keyframes border-beam {
@@ -97,6 +103,87 @@
   }
 }
 
+/*
+  Uses the individual `translate` property (not `transform`), so it never
+  fights with `hover-lift`, which moves the element with `transform`.
+*/
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance);
+  }
+}
+
+/* Sideways entrance for tab panels: content arrives from the side of the new tab. */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    translate: calc(var(--motion-distance) * -1) 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    translate: var(--motion-distance) 0;
+  }
+}
+
+/* ── Reusable motion utilities ─────────────────────────────────────────── */
+
+/*
+  Entrance delay for a group: `animate-fade-up stagger-1`, `stagger-2`, ...
+  Each step waits one --motion-stagger longer, so items arrive one after another.
+*/
+@utility stagger-* {
+  animation-delay: calc(var(--motion-stagger) * --value(integer));
+}
+
+/*
+  Scroll reveal, driven by the <Reveal> component (src/components/shared/reveal.tsx).
+  "waiting" = below the screen, hidden until it scrolls in.
+  "visible" = plays the full fade-up once, at the same speed as the hero.
+  Visitors who ask for reduced motion are never hidden.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='waiting'] {
+    opacity: 0;
+    translate: 0 var(--motion-distance);
+  }
+}
+
+/*
+  Longhands on purpose: the `animation` shorthand would reset animation-delay
+  to 0 and cancel any `stagger-*` class on the same element.
+*/
+[data-reveal='visible'] {
+  animation-name: fade-up;
+  animation-duration: var(--motion-duration-slow);
+  animation-timing-function: var(--motion-ease-out);
+  animation-fill-mode: both;
+}
+
+/* Card hover: rises slightly with a deeper shadow. Mouse hover or keyboard focus only. */
+@utility hover-lift {
+  transition-property: transform, box-shadow;
+  transition-duration: var(--motion-duration-base);
+  transition-timing-function: var(--motion-ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(var(--motion-lift));
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  /* Keyboard users get the same lift, whether the card itself or a link inside it has focus. */
+  &:focus-visible,
+  &:has(:focus-visible) {
+    transform: translateY(var(--motion-lift));
+    box-shadow: var(--shadow-lg);
+  }
+}
+
 :root {
   /* 
     Fluid Heading Scale (one place to change everything)
@@ -109,6 +196,18 @@
   --heading-4: clamp(1.1rem, 1.5vw + 0.1rem, 1.35rem);
   --heading-5: clamp(1rem, 1vw + 0.1rem, 1.125rem);
   --heading-6: 1rem;
+
+  /*
+    Motion tokens (one place to tune every animation on the site).
+    Used by `animate-fade-up`, `stagger-*`, `reveal` and `hover-lift`.
+  */
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 250ms;
+  --motion-duration-slow: 600ms;
+  --motion-stagger: 100ms;
+  --motion-distance: 1.5rem;
+  --motion-lift: -0.25rem;
 
   /* Design Tokens — Red (primary) + Green (secondary) */
   --background: oklch(1 0 0);
@@ -357,6 +456,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

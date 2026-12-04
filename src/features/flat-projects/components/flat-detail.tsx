@@ -16,9 +16,9 @@ import type { ReactNode } from 'react';
 import { ProjectCtaBar } from '@/components/shared/project-cta-bar';
 import { ProjectDriveLink } from '@/components/shared/project-drive-link';
 import { ProjectImageCarousel } from '@/components/shared/project-image-carousel';
+import { Reveal } from '@/components/shared/reveal';
 import { RichText } from '@/components/shared/rich-text';
 import { SpecialOfferBanner } from '@/components/shared/special-offer-banner';
-import { Separator } from '@/components/ui/separator';
 import { FLAT_STATUS_OPTIONS } from '@/features/flat-projects/components/flat-form-schema';
 import type { getPublishedFlat } from '@/features/flat-projects/queries';
 import { isGoogleMapsEmbedUrl } from '@/utils/google-maps-embed';
@@ -128,73 +128,83 @@ export function FlatDetail({ flat }: Readonly<TFlatDetailProps>) {
   const facilityCount = `${toBengaliDigits(flat.facilities.length)}+`;
 
   return (
-    <article className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-8 pb-24 md:pb-8">
-      {images.length > 0 ? (
-        <div className="relative">
-          <ProjectImageCarousel title={flat.name} images={images} />
-          <p className="pointer-events-none absolute top-3 left-3 rounded-full bg-primary/50 px-3 py-1 text-base font-medium text-primary-foreground backdrop-blur-sm">
-            {statusLabel}
-          </p>
-        </div>
-      ) : null}
-
-      <header className="flex flex-col gap-2">
-        <h1>{flat.name}</h1>
-        {flat.shortIntro ? <p className="text-base">{flat.shortIntro}</p> : null}
-        <p className="flex items-center gap-2 text-base text-muted-foreground">
-          <MapIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-          {flat.district}
-        </p>
-        <p className="flex items-center gap-2 text-base text-muted-foreground">
-          <Building2Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-          {propertyLabel}
-        </p>
-        {flat.handoverDate ? (
-          <p className="flex items-center gap-2 text-base text-muted-foreground">
-            <CalendarIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            হস্তান্তর: {flat.handoverDate}
-          </p>
+    <article className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-8 pb-24 md:gap-16 md:pb-8">
+      {/*
+        Two spacing levels: items inside one group sit 24px apart (gap-6),
+        separate sections sit 48–64px apart (article gap), so each section's start is clear.
+      */}
+      <div className="flex flex-col gap-6">
+        {images.length > 0 ? (
+          <div className="relative">
+            <ProjectImageCarousel title={flat.name} images={images} />
+            <p className="pointer-events-none absolute top-3 left-3 rounded-full bg-primary/50 px-3 py-1 text-base font-medium text-primary-foreground backdrop-blur-sm">
+              {statusLabel}
+            </p>
+          </div>
         ) : null}
-        {flat.installmentFacility ? (
-          <p className="flex items-start gap-2 text-base text-muted-foreground">
-            <WalletIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-            {flat.installmentFacility}
-          </p>
-        ) : null}
-      </header>
 
-      <dl className="grid grid-cols-3 gap-3">
-        <FlatFact
-          label="বর্গফুট মূল্য"
-          value={flat.pricePerSqft}
-          icon={<CoinsIcon aria-hidden="true" className="size-5" />}
-        />
-        <FlatFact
-          label="মোট তলা"
-          value={floorCount}
-          icon={<Building2Icon aria-hidden="true" className="size-5" />}
-        />
-        <FlatFact
-          label="সুবিধা"
-          value={facilityCount}
-          icon={<UsersIcon aria-hidden="true" className="size-5" />}
-        />
-      </dl>
+        <Reveal>
+          <header className="flex flex-col gap-2">
+            <h1>{flat.name}</h1>
+            {flat.shortIntro ? <p className="text-base">{flat.shortIntro}</p> : null}
+            <p className="flex items-center gap-2 text-base text-muted-foreground">
+              <MapIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              {flat.district}
+            </p>
+            <p className="flex items-center gap-2 text-base text-muted-foreground">
+              <Building2Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              {propertyLabel}
+            </p>
+            {flat.handoverDate ? (
+              <p className="flex items-center gap-2 text-base text-muted-foreground">
+                <CalendarIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+                হস্তান্তর: {flat.handoverDate}
+              </p>
+            ) : null}
+            {flat.installmentFacility ? (
+              <p className="flex items-start gap-2 text-base text-muted-foreground">
+                <WalletIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                {flat.installmentFacility}
+              </p>
+            ) : null}
+          </header>
+        </Reveal>
 
-      <Separator />
+        <Reveal>
+          <dl className="grid grid-cols-3 gap-3">
+            <FlatFact
+              label="বর্গফুট মূল্য"
+              value={flat.pricePerSqft}
+              icon={<CoinsIcon aria-hidden="true" className="size-5" />}
+            />
+            <FlatFact
+              label="মোট তলা"
+              value={floorCount}
+              icon={<Building2Icon aria-hidden="true" className="size-5" />}
+            />
+            <FlatFact
+              label="সুবিধা"
+              value={facilityCount}
+              icon={<UsersIcon aria-hidden="true" className="size-5" />}
+            />
+          </dl>
+        </Reveal>
+      </div>
 
-      <section className="flex w-full flex-col gap-3" aria-labelledby="flat-overview-title">
-        <div className="flex flex-col gap-1">
-          <p className="text-base font-medium text-primary">প্রকল্পের পরিচিতি</p>
-          <h2 id="flat-overview-title">{flat.title}</h2>
-        </div>
-        <RichText html={flat.description} />
-      </section>
+      <Reveal>
+        <section className="flex w-full flex-col gap-3" aria-labelledby="flat-overview-title">
+          <div className="flex flex-col gap-1">
+            <p className="text-base font-medium text-primary">প্রকল্পের পরিচিতি</p>
+            <h2 id="flat-overview-title">{flat.title}</h2>
+          </div>
+          <RichText html={flat.description} />
+        </section>
+      </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <Reveal className="grid gap-12 md:grid-cols-2 md:gap-8">
         {flat.facilities.length > 0 ? (
           <section className="flex flex-col gap-3">
-            <h3>সুবিধা</h3>
+            <h2>সুবিধা</h2>
             <ul className="flex flex-col gap-2">
               {flat.facilities.map((facility) => (
                 <li key={facility} className="flex items-start gap-2 text-base">
@@ -207,7 +217,7 @@ export function FlatDetail({ flat }: Readonly<TFlatDetailProps>) {
         ) : null}
 
         <section className="flex flex-col gap-3">
-          <h3>প্রকল্পের অবস্থান</h3>
+          <h2>প্রকল্পের অবস্থান</h2>
           <p className="flex items-start gap-2 text-base">
             <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             {flat.address}
@@ -237,29 +247,34 @@ export function FlatDetail({ flat }: Readonly<TFlatDetailProps>) {
             </a>
           ) : null}
         </section>
-      </div>
+      </Reveal>
 
       {videoId ? (
-        <section className="flex flex-col gap-3">
-          <h3>প্রকল্পের কিছু মুহূর্ত</h3>
-          <iframe
-            title={`${flat.name} video`}
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1`}
-            className="aspect-video w-full rounded-xl border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            loading="lazy"
-          />
-        </section>
+        <Reveal>
+          <section className="flex flex-col gap-3">
+            <h2>প্রকল্পের কিছু মুহূর্ত</h2>
+            <iframe
+              title={`${flat.name} video`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1`}
+              className="aspect-video w-full rounded-xl border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="lazy"
+            />
+          </section>
+        </Reveal>
       ) : null}
 
-      <FlatTrustRow />
-      <ProjectDriveLink
-        driveLink={flat.driveLink}
-        title="প্রকল্পের ডকুমেন্টস (ড্রাইভ)"
-        subtitle="ফ্লোর প্ল্যান, লেআউট এবং আরও"
-      />
-      <SpecialOfferBanner offer={flat.specialOffer} />
+      {/* One wrapper: the drive link and offer may render nothing, and an empty Reveal would add a stray gap. */}
+      <Reveal className="flex flex-col gap-6">
+        <FlatTrustRow />
+        <ProjectDriveLink
+          driveLink={flat.driveLink}
+          title="প্রকল্পের ডকুমেন্টস (ড্রাইভ)"
+          subtitle="ফ্লোর প্ল্যান, লেআউট এবং আরও"
+        />
+        <SpecialOfferBanner offer={flat.specialOffer} />
+      </Reveal>
       <ProjectCtaBar name={flat.name} />
     </article>
   );

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { TGalleryPhoto } from '../types/gallery-photo';
@@ -28,12 +29,14 @@ export function MediaOverviewSection({
 
   return (
     <SectionLayout id="media-overview" aria-labelledby="media-overview-heading">
-      <h2 id="media-overview-heading" className="text-center text-balance">
-        মিডিয়া ও কার্যক্রম
-      </h2>
-      <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
-        আমাদের প্রকল্পের বাস্তব মুহূর্ত আর সন্তুষ্ট গ্রাহকদের অভিজ্ঞতা — নিজের চোখে দেখুন।
-      </p>
+      <Reveal>
+        <h2 id="media-overview-heading" className="text-center text-balance">
+          মিডিয়া ও কার্যক্রম
+        </h2>
+        <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
+          আমাদের প্রকল্পের বাস্তব মুহূর্ত আর সন্তুষ্ট গ্রাহকদের অভিজ্ঞতা — নিজের চোখে দেখুন।
+        </p>
+      </Reveal>
 
       <div
         className={cn(
@@ -42,22 +45,22 @@ export function MediaOverviewSection({
         )}
       >
         {featuredPodcast ? (
-          <div className={cn(hasBoth ? 'lg:col-span-7' : 'mx-auto w-full max-w-3xl')}>
+          <Reveal className={cn(hasBoth ? 'lg:col-span-7' : 'mx-auto w-full max-w-3xl')}>
             <FeaturedPodcastCard podcast={featuredPodcast} />
-          </div>
+          </Reveal>
         ) : null}
 
         {hasPhotos ? (
-          <div className={cn(hasBoth && 'lg:col-span-5')}>
+          <Reveal className={cn(hasBoth && 'lg:col-span-5')}>
             <GalleryPhotoGrid
               photos={photos}
               gridClassName={cn('md:grid-cols-3', hasBoth ? 'lg:grid-cols-2' : 'lg:grid-cols-3')}
             />
-          </div>
+          </Reveal>
         ) : null}
       </div>
 
-      <div className="mt-8 flex justify-center md:mt-10">
+      <Reveal className="mt-8 flex justify-center md:mt-10">
         <Link
           href="/media"
           className={cn(buttonVariants({ variant: 'default' }), 'min-h-11 gap-2 font-semibold')}
@@ -65,7 +68,7 @@ export function MediaOverviewSection({
           <span>সব মিডিয়া দেখুন</span>
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

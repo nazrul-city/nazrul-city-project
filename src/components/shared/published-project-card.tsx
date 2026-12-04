@@ -71,7 +71,7 @@ export function PublishedProjectCard({
   return (
     <Link
       href={href}
-      className="block rounded-xl transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="block hover-lift rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <article className="flex h-full flex-col overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10 transition-shadow hover:ring-foreground/20">
         <div className="relative aspect-video bg-muted">

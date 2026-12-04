@@ -1,4 +1,5 @@
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 const DIRECTION_CARDS = [
@@ -20,15 +21,19 @@ export function WorkAndTrustSection() {
       aria-labelledby="work-and-trust-heading"
       containerClassName="bg-muted py-10 md:rounded-md"
     >
-      <p className="text-sm font-semibold tracking-wide text-primary">আমাদের দিক</p>
-      <h2 id="work-and-trust-heading" className="mt-2 text-balance">
-        আমরা যা করি, কেন নজরুল সিটি
-      </h2>
+      <Reveal>
+        <p className="text-sm font-semibold tracking-wide text-primary">আমাদের দিক</p>
+        <h2 id="work-and-trust-heading" className="mt-2 text-balance">
+          আমরা যা করি, কেন নজরুল সিটি
+        </h2>
+      </Reveal>
 
       <ul className="mt-8 grid list-none items-stretch gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
         {DIRECTION_CARDS.map((card) => (
           <li key={card.id} className="flex min-w-0">
-            <DirectionCard title={card.title} body={card.body} />
+            <Reveal className="flex w-full">
+              <DirectionCard title={card.title} body={card.body} />
+            </Reveal>
           </li>
         ))}
       </ul>

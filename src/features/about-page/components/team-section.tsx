@@ -1,4 +1,5 @@
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { getTeamImages } from '@/features/team-images';
 import { TeamCarousel } from './team-carousel';
 
@@ -11,11 +12,13 @@ export async function TeamSection() {
 
   return (
     <SectionLayout aria-labelledby="team-heading">
-      <div className="flex flex-col items-center gap-3 text-center">
+      <Reveal className="flex flex-col items-center gap-3 text-center">
         <h2 id="team-heading">আমাদের টিম</h2>
-      </div>
+      </Reveal>
 
-      <TeamCarousel images={images} />
+      <Reveal>
+        <TeamCarousel images={images} />
+      </Reveal>
     </SectionLayout>
   );
 }

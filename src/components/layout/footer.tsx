@@ -35,6 +35,11 @@ const STATIC_SOCIAL_LINKS = [
     href: SITE_CONFIG.social.youtube,
     icon: 'youtube',
   },
+  {
+    label: 'TikTok',
+    href: SITE_CONFIG.social.tiktok,
+    icon: 'tiktok',
+  },
 ] as const satisfies readonly TSocialLink[];
 
 const LEGAL_LINKS = [
@@ -150,7 +155,7 @@ export async function Footer({ className }: Readonly<TFooterProps>) {
           <div>
             <h3>অনুসরণ করুন</h3>
 
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-2 lg:gap-1.5">
               {socialLinks.map((item) => (
                 <li key={item.label}>
                   <Link
@@ -158,9 +163,9 @@ export async function Footer({ className }: Readonly<TFooterProps>) {
                     target="_blank"
                     rel="noreferrer noopener"
                     aria-label={item.label}
-                    className="inline-flex size-11 items-center justify-center rounded-md border border-border/50 text-primary transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="inline-flex size-11 items-center justify-center rounded-md border border-border/50 text-primary transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:size-9"
                   >
-                    <SocialIcon name={item.icon} />
+                    <SocialIcon name={item.icon} className="lg:size-5" />
                   </Link>
                 </li>
               ))}

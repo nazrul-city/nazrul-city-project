@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { buttonVariants } from '@/components/ui/button';
@@ -14,6 +15,10 @@ import type { TSiteNotice } from '@/features/site-notice/queries';
 
 export type THeroPropertyCard = TFeaturedHeroCardProps;
 
+/** Size and motion shared by both hero buttons, so they always match. */
+const HERO_BUTTON_CLASS =
+  'h-11 gap-1.5 rounded-lg px-4 text-sm font-semibold transition-transform duration-200 hover:scale-102 active:scale-98 md:h-13 md:gap-2 md:rounded-xl md:px-6 md:text-base';
+
 export type THeroSectionProps = {
   backgroundImageSrc?: string;
   eyebrow?: string;
@@ -21,6 +26,8 @@ export type THeroSectionProps = {
   description?: string;
   ctaText?: string;
   ctaHref?: string;
+  /** Number dialled by the secondary "call" button. The button is hidden when empty. */
+  callPhone?: string;
   propertyCard?: THeroPropertyCard | null;
   marqueeNotice?: TSiteNotice | null;
   stats?: readonly THeroStatItem[];
@@ -35,6 +42,7 @@ export function HeroSection({
   description = 'স্বচ্ছ মূল্য নির্ধারণ, যাচাইকৃত দলিল এবং প্রথম পরিদর্শন থেকে হস্তান্তর পর্যন্ত একটি নির্বিঘ্ন প্রক্রিয়া। আত্মবিশ্বাসের সাথে প্রধান আবাসিক প্লট এবং প্রিমিয়াম ইউনিটে বিনিয়োগ করুন।',
   ctaText = 'জমি, প্লট ও ফ্ল্যাট দেখুন',
   ctaHref = '#services',
+  callPhone,
   propertyCard = null,
   marqueeNotice = null,
   stats,
@@ -84,7 +92,7 @@ export function HeroSection({
         <div className="relative mx-auto flex w-full max-w-6xl flex-col justify-between gap-10 px-4 pt-32 pb-20 md:flex-row md:items-end md:gap-8 md:px-6 md:pt-36 md:pb-24 lg:px-8 lg:pt-40 lg:pb-28">
           <div className="flex max-w-2xl flex-col items-start gap-5 md:max-w-xl lg:max-w-2xl">
             {eyebrow ? (
-              <div className="relative inline-flex items-center justify-center overflow-hidden rounded-full p-0.75 shadow-xs">
+              <div className="relative inline-flex animate-fade-up items-center justify-center overflow-hidden rounded-full p-0.75 shadow-xs">
                 <BorderBeam />
                 <div className="relative inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/90 px-3.5 py-1 text-xs font-medium text-foreground backdrop-blur-md">
                   <span className="font-semibold">{eyebrow}</span>
@@ -100,23 +108,29 @@ export function HeroSection({
             </h1>
 
             {description ? (
-              <p className="max-w-xl text-base leading-relaxed text-foreground text-white md:text-lg">
+              <p className="max-w-xl animate-fade-up text-base leading-relaxed text-foreground text-white stagger-1 md:text-lg">
                 {description}
               </p>
             ) : null}
 
-            <div className="pt-2">
+            <div className="flex animate-fade-up flex-wrap gap-3 pt-2 stagger-2">
               <HeroCtaButton
                 href={ctaHref}
-                className={cn(
-                  buttonVariants({
-                    className:
-                      'group h-11 gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] md:h-13 md:gap-2 md:rounded-xl md:px-6 md:text-base md:shadow-lg',
-                  })
-                )}
+                className={cn(buttonVariants(), HERO_BUTTON_CLASS, 'group shadow-md md:shadow-lg')}
               >
                 <span>{ctaText}</span>
               </HeroCtaButton>
+
+              {callPhone ? (
+                <a
+                  href={`tel:${callPhone}`}
+                  aria-label={`কল করুন ${callPhone}`}
+                  className={cn(buttonVariants({ variant: 'outline' }), HERO_BUTTON_CLASS)}
+                >
+                  <Phone className="size-4 md:size-5" aria-hidden="true" />
+                  <span>কল করুন</span>
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -125,7 +139,7 @@ export function HeroSection({
       </section>
 
       {showStats ? (
-        <div className="relative z-10 mx-auto -mt-10 max-w-6xl px-4 md:-mt-14 md:px-6 lg:-mt-16 lg:px-8">
+        <div className="relative z-10 mx-auto -mt-10 max-w-6xl animate-fade-up px-4 stagger-4 md:-mt-14 md:px-6 lg:-mt-16 lg:px-8">
           <HeroStats stats={stats} />
         </div>
       ) : null}

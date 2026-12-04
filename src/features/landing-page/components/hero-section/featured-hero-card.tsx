@@ -23,7 +23,7 @@ export function FeaturedHeroCard({
   return (
     <aside
       aria-label="Featured Property Highlight"
-      className="relative w-full overflow-hidden rounded-xl bg-card text-card-foreground shadow-md ring-1 ring-foreground/10 md:max-w-xs md:shrink-0"
+      className="relative w-full hover-lift animate-fade-up overflow-hidden rounded-xl bg-card text-card-foreground shadow-md ring-1 ring-foreground/10 stagger-3 md:max-w-xs md:shrink-0"
     >
       <div className="absolute inset-y-0 left-0 w-1 bg-primary" aria-hidden="true" />
 

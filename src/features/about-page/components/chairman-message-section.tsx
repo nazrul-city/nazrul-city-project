@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 
 const CHAIRMAN_PORTRAIT = {
   src: '/images/message-from-chairman/chairman-nc.png',
@@ -17,7 +18,7 @@ export function ChairmanMessageSection() {
       containerClassName="bg-muted py-10 md:rounded-md"
     >
       <div className="grid items-center gap-8 rounded-md bg-muted md:grid-cols-2 md:gap-12">
-        <div className="order-2 flex max-w-prose flex-col gap-4 md:order-1">
+        <Reveal className="order-2 flex max-w-prose flex-col gap-4 md:order-1">
           <p className="flex items-center gap-3 text-sm font-semibold tracking-wide text-muted-foreground">
             <span className="h-0.5 w-8 shrink-0 bg-primary" aria-hidden="true" />
             চেয়ারম্যান মহোদয়ের বার্তা
@@ -80,9 +81,9 @@ export function ChairmanMessageSection() {
               </div>
             </blockquote>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="order-1 md:order-2">
+        <Reveal className="order-1 md:order-2">
           <Image
             src={CHAIRMAN_PORTRAIT.src}
             alt={CHAIRMAN_PORTRAIT.alt}
@@ -91,7 +92,7 @@ export function ChairmanMessageSection() {
             sizes="(min-width: 768px) 36rem, 100vw"
             className="h-auto w-full rounded-md shadow-md"
           />
-        </div>
+        </Reveal>
       </div>
     </SectionLayout>
   );

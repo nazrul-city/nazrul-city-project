@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { CircleCheck, Eye, Flag } from 'lucide-react';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { cn } from '@/lib/utils';
 
 const MISSION_IMAGE = {
@@ -21,7 +22,7 @@ const VISION_POINTS = [
 export function MissionVisionSection() {
   return (
     <SectionLayout aria-label="মিশন ও ভিশন">
-      <div className="grid gap-4 md:grid-cols-5 md:gap-5">
+      <Reveal className="grid gap-4 md:grid-cols-5 md:gap-5">
         <article className="relative overflow-hidden rounded-lg bg-foreground p-6 text-background md:col-span-3 md:p-8 dark:bg-foreground dark:text-background">
           <CardBackdrop
             src={MISSION_IMAGE.src}
@@ -84,7 +85,7 @@ export function MissionVisionSection() {
             </ul>
           </div>
         </article>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

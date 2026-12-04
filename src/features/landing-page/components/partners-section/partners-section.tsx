@@ -1,5 +1,6 @@
 import { SectionLayout } from '@/components/layout';
 import { Marquee } from '@/components/shared/marquee';
+import { Reveal } from '@/components/shared/reveal';
 import { PartnerLogo } from '@/features/landing-page/components/partners-section/partner-logo';
 import { PARTNERS } from '@/features/landing-page/constants/partners';
 import { cn } from '@/lib/utils';
@@ -10,14 +11,14 @@ const MARQUEE_EDGE_FADE =
 export function PartnersSection() {
   return (
     <SectionLayout id="partners" aria-labelledby="partners-heading">
-      <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <p className="text-sm font-medium text-muted-foreground">পার্টনারস</p>
         <h2 id="partners-heading" className="mt-2">
           আমরা যেসব প্রতিষ্ঠানের সাথে কাজ করি
         </h2>
-      </div>
+      </Reveal>
 
-      <div className="mt-8 md:mt-10">
+      <Reveal className="mt-8 md:mt-10">
         <Marquee
           speed={40}
           gap={72}
@@ -36,7 +37,7 @@ export function PartnersSection() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }
