@@ -56,6 +56,7 @@ export default async function FlatsPage() {
                     district={flat.district}
                     price={flat.price}
                     imageUrl={flat.imageUrl}
+                    isFeatured={flat.isFeatured}
                     badgeLabel="ফ্ল্যাট"
                     imagePriority={index === 0}
                   />

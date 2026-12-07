@@ -18,7 +18,7 @@ export function BorderBeam({ className, ...props }: Readonly<TBorderBeamProps>) 
     <span
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]',
+        '[container-type:size] pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]',
         'motion-reduce:hidden',
         className
       )}
@@ -26,7 +26,7 @@ export function BorderBeam({ className, ...props }: Readonly<TBorderBeamProps>) 
     >
       <span
         className={cn(
-          'absolute inset-[-150%] animate-border-beam',
+          'absolute top-1/2 left-1/2 size-[max(160cqw,160cqh)] -translate-1/2 animate-border-beam',
           '[background:conic-gradient(from_0deg_at_50%_50%,transparent_0deg,transparent_180deg,var(--primary)_360deg)]'
         )}
       />

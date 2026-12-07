@@ -1,87 +1,180 @@
 import 'server-only';
 
-import type { THeroPropertyCard } from '@/features/landing-page/components/hero-section/hero-section';
+import { FLAT_CONSTRUCTION_OPTIONS, FLAT_STATUS_OPTIONS } from '@/features/flat-projects';
+import { PLOT_STATUS_OPTIONS } from '@/features/land-projects';
+import { FEATURED_PROJECT_FACILITY_LIMIT } from '@/features/landing-page/constants/featured-project';
+import type {
+  TFeaturedProject,
+  TFeaturedProjectFact,
+} from '@/features/landing-page/types/featured-project';
+import { logger } from '@/lib/logger';
 import { prisma } from '@/lib/prisma';
 
 type TFeaturedCandidate = {
-  kind: 'plot' | 'flat';
-  name: string;
-  slug: string;
-  district: string;
-  shortIntro: string;
-  specialOffer: string;
+  project: TFeaturedProject;
   updatedAt: Date;
 };
 
-function toHeroPropertyCard(project: TFeaturedCandidate): THeroPropertyCard {
-  const highlight =
-    project.shortIntro.trim() ||
-    project.specialOffer.trim() ||
-    (project.kind === 'plot' ? 'প্রকাশিত প্লট প্রকল্প' : 'প্রকাশিত ফ্ল্যাট প্রকল্প');
+type TOption<TValue extends string> = {
+  value: TValue;
+  label: string;
+};
+
+/** First image only: the spotlight shows one photo. */
+const FIRST_IMAGE = {
+  orderBy: { sortOrder: 'asc' },
+  take: 1,
+  select: { imageUrl: true },
+} as const;
+
+/** Admin labels read "বুকিং চলছে (Available)"; the public card shows only the Bangla part. */
+const ENGLISH_HINT_PATTERN = /\s*\([^)]*\)\s*$/u;
+
+function readBanglaLabel<TValue extends string>(
+  options: readonly TOption<TValue>[],
+  value: TValue
+): string {
+  const label = options.find((option) => option.value === value)?.label ?? value;
+  return label.replace(ENGLISH_HINT_PATTERN, '');
+}
+
+/** Null when the admin left the value empty, so the fact is hidden. */
+function readFilledFact(fact: TFeaturedProjectFact): TFeaturedProjectFact | null {
+  const value = fact.value.trim();
+  return value.length > 0 ? { ...fact, value } : null;
+}
+
+function keepFilledFacts(facts: readonly TFeaturedProjectFact[]): TFeaturedProjectFact[] {
+  return facts.map(readFilledFact).filter((fact): fact is TFeaturedProjectFact => fact !== null);
+}
+
+/** First few facilities for the chips, plus how many were left out. */
+function readFacilityPreview(facilities: readonly string[]) {
+  const filled = facilities.map((facility) => facility.trim()).filter(Boolean);
 
   return {
-    kind: project.kind,
-    tag: project.kind === 'plot' ? 'বিশেষ প্লট' : 'বিশেষ ফ্ল্যাট',
-    title: project.name,
-    location: project.district,
-    highlight,
-    href: project.kind === 'plot' ? `/plots/${project.slug}` : `/flats/${project.slug}`,
+    facilities: filled.slice(0, FEATURED_PROJECT_FACILITY_LIMIT),
+    moreFacilityCount: Math.max(0, filled.length - FEATURED_PROJECT_FACILITY_LIMIT),
+  };
+}
+
+async function findFeaturedPlot(): Promise<TFeaturedCandidate | null> {
+  const plot = await prisma.plot.findFirst({
+    where: { published: true, isFeatured: true },
+    orderBy: { updatedAt: 'desc' },
+    select: {
+      name: true,
+      slug: true,
+      district: true,
+      shortIntro: true,
+      specialOffer: true,
+      installmentFacility: true,
+      shotangshoPrice: true,
+      landAreaSize: true,
+      facilities: true,
+      status: true,
+      updatedAt: true,
+      images: FIRST_IMAGE,
+    },
+  });
+
+  if (!plot) {
+    return null;
+  }
+
+  return {
+    updatedAt: plot.updatedAt,
+    project: {
+      kind: 'plot',
+      kindLabel: 'প্লট',
+      statusLabel: readBanglaLabel(PLOT_STATUS_OPTIONS, plot.status),
+      name: plot.name,
+      href: `/plots/${plot.slug}`,
+      district: plot.district,
+      shortIntro: plot.shortIntro.trim(),
+      specialOffer: plot.specialOffer.trim(),
+      installmentFacility: plot.installmentFacility?.trim() ?? '',
+      imageUrl: plot.images[0]?.imageUrl ?? null,
+      price: readFilledFact({ id: 'price', label: 'প্রতি শতাংশ', value: plot.shotangshoPrice }),
+      // Buyers purchase a plot, not the whole land: label it as the project's total size.
+      facts: keepFilledFacts([
+        { id: 'project-size', label: 'প্রকল্পের মোট আয়তন', value: plot.landAreaSize },
+      ]),
+      ...readFacilityPreview(plot.facilities),
+    },
+  };
+}
+
+async function findFeaturedFlat(): Promise<TFeaturedCandidate | null> {
+  const flat = await prisma.flat.findFirst({
+    where: { published: true, isFeatured: true },
+    orderBy: { updatedAt: 'desc' },
+    select: {
+      name: true,
+      slug: true,
+      district: true,
+      shortIntro: true,
+      specialOffer: true,
+      installmentFacility: true,
+      pricePerSqft: true,
+      constructionStatus: true,
+      handoverDate: true,
+      facilities: true,
+      status: true,
+      updatedAt: true,
+      images: FIRST_IMAGE,
+    },
+  });
+
+  if (!flat) {
+    return null;
+  }
+
+  return {
+    updatedAt: flat.updatedAt,
+    project: {
+      kind: 'flat',
+      kindLabel: 'ফ্ল্যাট',
+      statusLabel: readBanglaLabel(FLAT_STATUS_OPTIONS, flat.status),
+      name: flat.name,
+      href: `/flats/${flat.slug}`,
+      district: flat.district,
+      shortIntro: flat.shortIntro.trim(),
+      specialOffer: flat.specialOffer.trim(),
+      installmentFacility: flat.installmentFacility?.trim() ?? '',
+      imageUrl: flat.images[0]?.imageUrl ?? null,
+      price: readFilledFact({ id: 'price', label: 'প্রতি বর্গফুট', value: flat.pricePerSqft }),
+      facts: keepFilledFacts([
+        {
+          id: 'construction',
+          label: 'নির্মাণের অবস্থা',
+          value: readBanglaLabel(FLAT_CONSTRUCTION_OPTIONS, flat.constructionStatus),
+        },
+        { id: 'handover', label: 'হস্তান্তর', value: flat.handoverDate },
+      ]),
+      ...readFacilityPreview(flat.facilities),
+    },
   };
 }
 
 /**
- * Newest published project marked Featured in admin (plot or flat).
- * Returns null when nothing is featured — the hero hides the card then.
+ * The published project marked Featured in admin (plot or flat), for the home spotlight.
+ * Admin keeps only one featured project at a time; if both a plot and a flat are
+ * somehow featured, the most recently updated one wins.
+ * Returns null when nothing is featured, so the section hides itself.
  */
-export async function getFeaturedHeroProject(): Promise<THeroPropertyCard | null> {
+export async function getFeaturedProject(): Promise<TFeaturedProject | null> {
   try {
-    const [plot, flat] = await Promise.all([
-      prisma.plot.findFirst({
-        where: { published: true, isFeatured: true },
-        orderBy: { updatedAt: 'desc' },
-        select: {
-          name: true,
-          slug: true,
-          district: true,
-          shortIntro: true,
-          specialOffer: true,
-          updatedAt: true,
-        },
-      }),
-      prisma.flat.findFirst({
-        where: { published: true, isFeatured: true },
-        orderBy: { updatedAt: 'desc' },
-        select: {
-          name: true,
-          slug: true,
-          district: true,
-          shortIntro: true,
-          specialOffer: true,
-          updatedAt: true,
-        },
-      }),
-    ]);
+    const [plot, flat] = await Promise.all([findFeaturedPlot(), findFeaturedFlat()]);
 
-    const candidates: TFeaturedCandidate[] = [];
-
-    if (plot) {
-      candidates.push({ kind: 'plot', ...plot });
+    if (plot && flat) {
+      return plot.updatedAt >= flat.updatedAt ? plot.project : flat.project;
     }
 
-    if (flat) {
-      candidates.push({ kind: 'flat', ...flat });
-    }
-
-    if (candidates.length === 0) {
-      return null;
-    }
-
-    const newest = candidates.reduce((current, next) =>
-      next.updatedAt > current.updatedAt ? next : current
-    );
-
-    return toHeroPropertyCard(newest);
-  } catch {
+    return (plot ?? flat)?.project ?? null;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    logger.error(`featured project query failed: ${message}`);
     return null;
   }
 }

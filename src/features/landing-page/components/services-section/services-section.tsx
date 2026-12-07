@@ -8,9 +8,14 @@ import { Card, CardDescription, CardHeader } from '@/components/ui/card';
 import { SERVICES } from '@/features/landing-page/constants/services';
 import { cn } from '@/lib/utils';
 
-export function ServicesSection() {
+type TServicesSectionProps = {
+  /** Home sections only pad their bottom; the first one after the hero also pads its top. */
+  needTopPadding?: boolean;
+};
+
+export function ServicesSection({ needTopPadding = true }: Readonly<TServicesSectionProps>) {
   return (
-    <SectionLayout id="services" aria-labelledby="services-heading" needTopPadding>
+    <SectionLayout id="services" aria-labelledby="services-heading" needTopPadding={needTopPadding}>
       <Reveal>
         <h2 id="services-heading" className="text-center text-balance">
           আমাদের সেবা

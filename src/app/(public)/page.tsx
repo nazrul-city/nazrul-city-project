@@ -1,6 +1,7 @@
 import {
   ContactSection,
   FaqSection,
+  FeaturedProjectSection,
   HeroSection,
   HowWeWorkSection,
   PartnersSection,
@@ -8,7 +9,7 @@ import {
   buildHeroStatItems,
 } from '@/features/landing-page';
 import { getSiteContact } from '@/config/site-contact';
-import { getFeaturedHeroProject } from '@/features/landing-page/queries';
+import { getFeaturedProject } from '@/features/landing-page/queries';
 import { getHeroStats, readYearsSinceFounding } from '@/features/hero-stats';
 import { MediaOverviewSection } from '@/features/media';
 import { getHomeMediaPreview } from '@/features/media/queries';
@@ -17,12 +18,12 @@ import { getSiteNotice } from '@/features/site-notice/queries';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [propertyCard, marqueeNotice, heroStats, mediaPreview, siteContact] = await Promise.all([
-    getFeaturedHeroProject(),
+  const [marqueeNotice, heroStats, mediaPreview, siteContact, featuredProject] = await Promise.all([
     getSiteNotice(),
     getHeroStats(),
     getHomeMediaPreview(),
     getSiteContact(),
+    getFeaturedProject(),
   ]);
 
   const stats = buildHeroStatItems({
@@ -33,13 +34,15 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       <HeroSection
-        propertyCard={propertyCard}
         marqueeNotice={marqueeNotice}
         stats={stats}
         callPhone={siteContact.primaryPhone}
       />
 
-      <ServicesSection />
+      <FeaturedProjectSection project={featuredProject} callPhone={siteContact.primaryPhone} />
+
+      {/* Only the first section after the hero gets top padding, so the gap stays even. */}
+      <ServicesSection needTopPadding={!featuredProject} />
 
       <HowWeWorkSection />
 

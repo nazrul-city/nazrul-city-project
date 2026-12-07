@@ -56,6 +56,7 @@ export default async function PlotsPage() {
                     district={plot.district}
                     price={plot.price}
                     imageUrl={plot.imageUrl}
+                    isFeatured={plot.isFeatured}
                     badgeLabel="প্লট"
                     imagePriority={index === 0}
                   />

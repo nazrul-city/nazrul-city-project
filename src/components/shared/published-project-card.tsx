@@ -5,6 +5,7 @@ import {
   CircleXIcon,
   CoinsIcon,
   MapIcon,
+  SparklesIcon,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,6 +22,8 @@ type TPublishedProjectCardProps = {
   price: string;
   imageUrl: string | null;
   badgeLabel: string;
+  /** Marked Featured in admin: shows a "বিশেষ" badge on the photo. */
+  isFeatured?: boolean;
   imagePriority?: boolean;
 };
 
@@ -66,6 +69,7 @@ export function PublishedProjectCard({
   price,
   imageUrl,
   badgeLabel,
+  isFeatured = false,
   imagePriority = false,
 }: Readonly<TPublishedProjectCardProps>) {
   return (
@@ -88,6 +92,12 @@ export function PublishedProjectCard({
           <p className="pointer-events-none absolute top-3 left-3 rounded-full bg-primary/50 px-3 py-1 text-base font-medium text-primary-foreground backdrop-blur-sm">
             {badgeLabel}
           </p>
+          {isFeatured ? (
+            <p className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-background/90 px-3 py-1 text-sm font-semibold text-primary shadow-xs backdrop-blur-sm">
+              <SparklesIcon aria-hidden="true" className="size-4 shrink-0" />
+              বিশেষ
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-1 flex-col gap-2 p-4">
           <h3 className="text-pretty">{name}</h3>

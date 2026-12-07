@@ -48,6 +48,18 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-illustration-backdrop: var(--illustration-backdrop);
+  --color-illustration-ink: var(--illustration-ink);
+  --color-illustration-paper: var(--illustration-paper);
+  --color-illustration-wall: var(--illustration-wall);
+  --color-illustration-ground: var(--illustration-ground);
+  --color-illustration-grass: var(--illustration-grass);
+  --color-illustration-tree-far: var(--illustration-tree-far);
+  --color-illustration-road: var(--illustration-road);
+  --color-illustration-sun: var(--illustration-sun);
+  --color-illustration-navy: var(--illustration-navy);
+  --color-illustration-tower: var(--illustration-tower);
+  --color-illustration-tower-shade: var(--illustration-tower-shade);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -260,6 +272,26 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  /*
+    Illustration palette: only for drawn scenes (the hero gate).
+    Brand red and green come from --primary and --secondary; these cover the
+    scenery colors that no UI token describes. Dark mode turns the scene to dusk.
+  */
+  --illustration-backdrop: oklch(0.98 0.014 68);
+  --illustration-ink: oklch(0.2 0.012 271);
+  --illustration-paper: oklch(1 0 0);
+  --illustration-wall: oklch(0.953 0.007 81);
+  --illustration-ground: oklch(0.947 0.022 154);
+  --illustration-grass: oklch(0.901 0.047 155);
+  --illustration-tree-far: oklch(0.83 0.078 155);
+  --illustration-road: oklch(0.919 0.021 79);
+  --illustration-sun: oklch(0.78 0.151 67);
+  --illustration-sky: oklch(0.973 0.018 65);
+  --illustration-sky-glow: oklch(0.87 0.078 51);
+  --illustration-navy: oklch(0.281 0.127 266);
+  --illustration-tower: oklch(0.928 0.028 268);
+  --illustration-tower-shade: oklch(0.834 0.059 268);
 }
 
 .dark {
@@ -311,6 +343,22 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.7);
+
+  /* Illustration palette at dusk: same scene, dimmer walls, violet sky, warm sunset. */
+  --illustration-backdrop: oklch(0.22 0.03 275);
+  --illustration-ink: oklch(0.13 0.01 271);
+  --illustration-paper: oklch(0.9 0.01 80);
+  --illustration-wall: oklch(0.6 0.02 270);
+  --illustration-ground: oklch(0.3 0.035 160);
+  --illustration-grass: oklch(0.42 0.06 155);
+  --illustration-tree-far: oklch(0.45 0.07 155);
+  --illustration-road: oklch(0.52 0.025 70);
+  --illustration-sun: oklch(0.76 0.15 60);
+  --illustration-sky: oklch(0.34 0.07 290);
+  --illustration-sky-glow: oklch(0.62 0.13 40);
+  --illustration-navy: oklch(0.34 0.12 266);
+  --illustration-tower: oklch(0.46 0.05 268);
+  --illustration-tower-shade: oklch(0.38 0.05 268);
 }
 
 @layer base {

@@ -1,10 +1,6 @@
-export {
-  HeroSection,
-  type THeroSectionProps,
-  type THeroPropertyCard,
-} from './components/hero-section/hero-section';
+export { HeroSection, type THeroSectionProps } from './components/hero-section/hero-section';
 
-export { getFeaturedHeroProject } from './queries';
+export { FeaturedProjectSection } from './components/featured-project-section/featured-project-section';
 
 export {
   HeroStats,
