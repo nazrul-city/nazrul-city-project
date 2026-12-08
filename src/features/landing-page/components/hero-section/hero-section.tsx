@@ -56,7 +56,7 @@ export function HeroSection({
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className={cn('flex min-h-[90dvh] w-full flex-col bg-background pt-18', className)}
+      className={cn('flex min-h-[95dvh] w-full flex-col bg-background pt-18', className)}
     >
       {showMarquee ? (
         <div className="border-b border-border/50 bg-muted/50 py-2.5">

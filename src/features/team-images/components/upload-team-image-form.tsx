@@ -5,8 +5,8 @@ import { Input } from '@/components/ui/input';
 import { addTeamImageAction } from '@/features/team-images/actions';
 import { MAX_TEAM_IMAGES } from '@/features/team-images/constants';
 import type { TTeamImage } from '@/features/team-images/types/team-image';
-import { uploadTeamImageToCloudinary } from '@/features/team-images/utils/upload-team-image';
 import { canUploadProjectImages, isProjectImageFile } from '@/utils/project-image-url';
+import { uploadImageToCloudinary } from '@/utils/upload-image-to-cloudinary';
 
 type TUploadTeamImageFormProps = {
   currentCount: number;
@@ -54,7 +54,7 @@ export function UploadTeamImageForm({
     setIsUploading(true);
 
     try {
-      const imageUrl = await uploadTeamImageToCloudinary(file);
+      const imageUrl = await uploadImageToCloudinary(file);
       const result = await addTeamImageAction({ caption: trimmedCaption, imageUrl });
 
       if (!result.ok) {

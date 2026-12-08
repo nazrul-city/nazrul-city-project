@@ -4,16 +4,22 @@ import { ArrowRight } from 'lucide-react';
 import { SectionLayout } from '@/components/layout';
 import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader } from '@/components/ui/card';
-import { SERVICES } from '@/features/landing-page/constants/services';
+import { CardDescription, CardHeader } from '@/components/ui/card';
+import type { THomeService } from '@/features/home-services';
+import { LandingCard } from '@/features/landing-page/components/landing-card/landing-card';
 import { cn } from '@/lib/utils';
 
 type TServicesSectionProps = {
+  /** The two admin-managed services (plot, flat). */
+  services: readonly THomeService[];
   /** Home sections only pad their bottom; the first one after the hero also pads its top. */
   needTopPadding?: boolean;
 };
 
-export function ServicesSection({ needTopPadding = true }: Readonly<TServicesSectionProps>) {
+export function ServicesSection({
+  services,
+  needTopPadding = true,
+}: Readonly<TServicesSectionProps>) {
   return (
     <SectionLayout id="services" aria-labelledby="services-heading" needTopPadding={needTopPadding}>
       <Reveal>
@@ -24,14 +30,14 @@ export function ServicesSection({ needTopPadding = true }: Readonly<TServicesSec
         <div className="mx-auto mt-3 max-w-prose text-center">
           <p className="text-lg text-muted-foreground">
             নজরুল সিটিতে আপনি যেসব সেবা পাবেন — প্লট কেনা, রেজিস্ট্রি, নামজারি, দলিল, খাজনা প্রদানসহ
-            আরও অনেক কিছু এক জায়গায়।
+            আরও অনেক কিছু এক জায়গায়।
           </p>
         </div>
       </Reveal>
 
       <ul className="mt-8 grid list-none grid-cols-1 items-stretch gap-6 md:mt-10 md:grid-cols-2">
-        {SERVICES.map((service) => (
-          <ServiceCard key={service.id} service={service} />
+        {services.map((service) => (
+          <ServiceCard key={service.kind} service={service} />
         ))}
       </ul>
     </SectionLayout>
@@ -39,18 +45,18 @@ export function ServicesSection({ needTopPadding = true }: Readonly<TServicesSec
 }
 
 type TServiceCardProps = {
-  service: (typeof SERVICES)[number];
+  service: THomeService;
 };
 
 function ServiceCard({ service }: Readonly<TServiceCardProps>) {
   return (
     <li className="flex min-w-0">
       <Reveal className="flex w-full">
-        <Card className="h-full w-full hover-lift gap-0 rounded-md border border-border/50 py-0 shadow-md ring-0">
+        <LandingCard className="h-full w-full hover-lift">
           <div className="p-4 pb-0 md:p-6 md:pb-0">
-            <div className="relative aspect-4/3 overflow-hidden rounded-md">
+            <div className="relative aspect-3/2 overflow-hidden rounded-md">
               <Image
-                src={service.imageSrc}
+                src={service.imageUrl}
                 alt={service.imageAlt}
                 fill
                 sizes="(min-width: 768px) 36rem, 100vw"
@@ -64,7 +70,7 @@ function ServiceCard({ service }: Readonly<TServiceCardProps>) {
               {service.description}
             </CardDescription>
             <Link
-              href={service.ctaLink}
+              href={service.href}
               className={cn(buttonVariants({ size: 'sm' }), 'relative z-10 mt-auto gap-1.5')}
             >
               {service.ctaText}
@@ -72,7 +78,7 @@ function ServiceCard({ service }: Readonly<TServiceCardProps>) {
             </Link>
             <ServiceCardAccent />
           </CardHeader>
-        </Card>
+        </LandingCard>
       </Reveal>
     </li>
   );

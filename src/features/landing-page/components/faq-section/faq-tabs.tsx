@@ -7,22 +7,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { buttonVariants } from '@/components/ui/button';
 import type { TFaqGroup, TFaqItem } from '@/features/landing-page/constants/faqs';
+import {
+  SEGMENTED_TAB_PANEL_CLASS_NAME,
+  SegmentedTabsList,
+} from '@/features/landing-page/components/segmented-tabs/segmented-tabs';
 import { cn } from '@/lib/utils';
-
-/**
- * Tabs keep a transparent background: the sliding Tabs.Indicator behind them
- * paints the active colour, so the highlight can move instead of jumping.
- */
-function getCategoryTabClassName(state: { active: boolean }) {
-  return cn(
-    buttonVariants({ variant: 'outline', size: 'default' }),
-    'relative w-full bg-transparent dark:bg-transparent',
-    state.active &&
-      'border-transparent text-background hover:bg-transparent hover:text-background dark:hover:bg-transparent'
-  );
-}
 
 type TFaqTabsProps = {
   groups: readonly TFaqGroup[];
@@ -37,26 +27,16 @@ export function FaqTabs({ groups }: Readonly<TFaqTabsProps>) {
 
   return (
     <Tabs.Root defaultValue={firstGroup.id} className="mt-8 md:mt-10">
-      <Tabs.List className="relative grid grid-cols-2 gap-2" aria-label="Question type">
-        {/* Rendered before the tabs so the tabs paint on top of it without a z-index. */}
-        <Tabs.Indicator
-          renderBeforeHydration
-          className="absolute top-(--active-tab-top) left-(--active-tab-left) h-(--active-tab-height) w-(--active-tab-width) rounded-lg bg-secondary transition-[left,width] duration-(--motion-duration-base) ease-out-soft"
-        />
-        {groups.map((group) => (
-          <Tabs.Tab key={group.id} value={group.id} className={getCategoryTabClassName}>
-            {group.label}
-          </Tabs.Tab>
-        ))}
-      </Tabs.List>
+      <SegmentedTabsList
+        tabs={groups.map((group) => ({ value: group.id, label: group.label }))}
+        ariaLabel="Question type"
+      />
 
-      {/* The leaving panel hides at once (data-ending-style:hidden); only the new one animates,
-          so the two never stack and the page below does not jump. */}
       {groups.map((group) => (
         <Tabs.Panel
           key={group.id}
           value={group.id}
-          className="mt-6 data-ending-style:hidden data-[activation-direction=left]:animate-slide-in-left data-[activation-direction=right]:animate-slide-in-right"
+          className={cn('mt-6', SEGMENTED_TAB_PANEL_CLASS_NAME)}
         >
           <FaqAccordion category={group.id} items={group.items} />
         </Tabs.Panel>

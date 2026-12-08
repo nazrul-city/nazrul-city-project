@@ -28,7 +28,9 @@ overrides:
   # GHSA-3g3m-2fjr-6pw4 — AbortSignal post-timeout traversal
   glob: '>=14.0.2'
   # GHSA-g3hv-75wg-m249 — DoS via globparts amplification
-  minimatch: '>=11.0.1'
+  # GHSA-cf2h-pxjq-68xw — quadratic compile time for long wildcard patterns
+  # ^ (not >=) keeps it on major 11, which glob@14 is built for.
+  minimatch: '^11.0.7'
   '@hono/node-server@>=2.0.0 <2.1.6': ^2.1.6
   effect@<=3.22.0: ^3.22.1
   hono@<4.13.16: ^4.13.16

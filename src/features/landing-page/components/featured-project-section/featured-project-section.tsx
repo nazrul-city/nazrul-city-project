@@ -12,7 +12,7 @@ import Link from 'next/link';
 import { SectionLayout } from '@/components/layout';
 import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { LandingCard } from '@/features/landing-page/components/landing-card/landing-card';
 import { FEATURED_PROJECT_SECTION } from '@/features/landing-page/constants/featured-project';
 import type { TFeaturedProject } from '@/features/landing-page/types/featured-project';
 import { cn } from '@/lib/utils';
@@ -74,7 +74,7 @@ type TFeaturedProjectCardProps = {
  */
 function FeaturedProjectCard({ project, callPhone }: Readonly<TFeaturedProjectCardProps>) {
   return (
-    <Card className="gap-0 rounded-md border border-border/50 py-0 shadow-md ring-0">
+    <LandingCard>
       <article className="grid gap-5 p-4 md:gap-6 md:p-6 lg:grid-cols-[3fr_2fr] lg:gap-x-8">
         <FeaturedProjectImage project={project} />
 
@@ -99,7 +99,7 @@ function FeaturedProjectCard({ project, callPhone }: Readonly<TFeaturedProjectCa
           className="lg:col-start-1 lg:row-start-2"
         />
       </article>
-    </Card>
+    </LandingCard>
   );
 }
 
