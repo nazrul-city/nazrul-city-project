@@ -77,6 +77,7 @@ export async function listPublishedFlats() {
         status: true,
         district: true,
         pricePerSqft: true,
+        isFeatured: true,
         images: {
           orderBy: { sortOrder: 'asc' },
           take: 1,
@@ -93,6 +94,7 @@ export async function listPublishedFlats() {
       district: flat.district,
       price: flat.pricePerSqft,
       imageUrl: flat.images[0]?.imageUrl ?? null,
+      isFeatured: flat.isFeatured,
     }));
   } catch {
     return [];

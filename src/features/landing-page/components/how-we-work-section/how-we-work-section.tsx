@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { getSiteContact } from '@/config/site-contact';
 import { HOW_WE_WORK_STEPS } from '@/features/landing-page/constants/how-we-work';
@@ -11,12 +12,14 @@ export async function HowWeWorkSection() {
   return (
     <SectionLayout id="how-we-work" aria-labelledby="how-we-work-heading">
       <div className="mx-auto max-w-3xl">
-        <h2 id="how-we-work-heading" className="text-center text-balance">
-          নজরুল সিটি কিভাবে কাজ করে ?
-        </h2>
-        <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
-          জমি, প্লট ও ফ্ল্যাট — প্রথম যোগাযোগ থেকে দখল বুঝিয়ে দেওয়া পর্যন্ত।
-        </p>
+        <Reveal>
+          <h2 id="how-we-work-heading" className="text-center text-balance">
+            নজরুল সিটি কিভাবে কাজ করে ?
+          </h2>
+          <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
+            জমি, প্লট ও ফ্ল্যাট — প্রথম যোগাযোগ থেকে দখল বুঝিয়ে দেওয়া পর্যন্ত।
+          </p>
+        </Reveal>
 
         <ol className="mt-8 list-none lg:mt-10">
           {HOW_WE_WORK_STEPS.map((step, index) => (
@@ -29,7 +32,7 @@ export async function HowWeWorkSection() {
           ))}
         </ol>
 
-        <div className="mt-8 flex flex-col items-center gap-2 lg:mt-10">
+        <Reveal className="mt-8 flex flex-col items-center gap-2 lg:mt-10">
           <Link href="#contact" className={cn(buttonVariants(), 'gap-1.5')}>
             যোগাযোগ করুন
           </Link>
@@ -42,7 +45,7 @@ export async function HowWeWorkSection() {
               {primaryPhone}
             </a>
           </p>
-        </div>
+        </Reveal>
       </div>
     </SectionLayout>
   );
@@ -56,17 +59,19 @@ type THowWeWorkStepProps = {
 
 function HowWeWorkStep({ step, stepNumber, isLast }: Readonly<THowWeWorkStepProps>) {
   return (
-    <li className="flex gap-4">
-      <div className="flex w-9 shrink-0 flex-col items-center self-stretch">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-primary-foreground tabular-nums">
-          {stepNumber}
-        </span>
-        {isLast ? null : <span aria-hidden="true" className="w-px flex-1 bg-border" />}
-      </div>
-      <div className={cn('min-w-0', !isLast && 'pb-6')}>
-        <h4 className="text-balance">{step.title}</h4>
-        <p className="mt-1 text-base leading-relaxed text-muted-foreground">{step.body}</p>
-      </div>
+    <li>
+      <Reveal className="flex gap-4">
+        <div className="flex w-9 shrink-0 flex-col items-center self-stretch">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-primary-foreground tabular-nums">
+            {stepNumber}
+          </span>
+          {isLast ? null : <span aria-hidden="true" className="w-px flex-1 bg-border" />}
+        </div>
+        <div className={cn('min-w-0', !isLast && 'pb-6')}>
+          <h4 className="text-balance">{step.title}</h4>
+          <p className="mt-1 text-base leading-relaxed text-muted-foreground">{step.body}</p>
+        </div>
+      </Reveal>
     </li>
   );
 }

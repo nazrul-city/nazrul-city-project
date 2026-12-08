@@ -18,9 +18,9 @@ export function SectionLayout({
   return (
     <section
       className={cn(
-        'w-full scroll-mt-20 pb-15 md:scroll-mt-24 md:pb-20',
+        'w-full scroll-mt-20 pb-20 md:scroll-mt-24 md:pb-30',
         className,
-        needTopPadding && 'pt-15 md:pt-20'
+        needTopPadding && 'pt-20 md:pt-30'
       )}
       {...props}
     >

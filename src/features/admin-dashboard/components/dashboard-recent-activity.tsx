@@ -9,12 +9,18 @@ type TDashboardRecentActivityProps = {
   projects: readonly TDashboardRecentProject[];
 };
 
+const DATE_FORMATTER = new Intl.DateTimeFormat('bn-BD', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
 function readStatusBadge(status: PlotStatus) {
   if (status === 'AVAILABLE') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-medium text-secondary">
         <span className="size-1.5 rounded-full bg-secondary" />
-        Available
+        উপলব্ধ
       </span>
     );
   }
@@ -23,7 +29,7 @@ function readStatusBadge(status: PlotStatus) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
         <span className="size-1.5 rounded-full bg-foreground/60" />
-        Reserved
+        সংরক্ষিত
       </span>
     );
   }
@@ -31,22 +37,20 @@ function readStatusBadge(status: PlotStatus) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
       <span className="size-1.5 rounded-full bg-primary" />
-      Sold
+      বিক্রিত
     </span>
   );
 }
 
 function formatDate(dateIso: string): string {
-  try {
-    const date = new Date(dateIso);
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    });
-  } catch {
+  const date = new Date(dateIso);
+
+  // An invalid ISO string gives an "Invalid Date" object instead of throwing.
+  if (Number.isNaN(date.getTime())) {
     return dateIso;
   }
+
+  return DATE_FORMATTER.format(date);
 }
 
 export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentActivityProps>) {
@@ -57,20 +61,22 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
           <FolderOpen aria-hidden="true" className="size-6" />
         </span>
         <div className="flex flex-col gap-1">
-          <p className="font-heading text-base font-semibold text-foreground">No projects found</p>
+          <p className="font-heading text-base font-semibold text-foreground">
+            কোনো প্রকল্প পাওয়া যায়নি
+          </p>
           <p className="text-sm text-muted-foreground">
-            Get started by creating your first land plot or apartment listing.
+            আপনার প্রথম জমি বা ফ্ল্যাট প্রকল্প তৈরি করে শুরু করুন।
           </p>
         </div>
         <div className="flex gap-2 pt-2">
           <Link href="/admin/land-projects/new" className={buttonVariants({ size: 'sm' })}>
-            Create land project
+            জমি প্রকল্প তৈরি করুন
           </Link>
           <Link
             href="/admin/flat-projects/new"
             className={buttonVariants({ variant: 'outline', size: 'sm' })}
           >
-            Create flat project
+            ফ্ল্যাট প্রকল্প তৈরি করুন
           </Link>
         </div>
       </div>
@@ -81,9 +87,11 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
     <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <div className="flex flex-col gap-1 border-b border-border p-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="font-heading text-base font-semibold text-foreground">Recent activity</h2>
+          <h2 className="font-heading text-base font-semibold text-foreground">
+            সাম্প্রতিক কার্যক্রম
+          </h2>
           <p className="text-xs text-muted-foreground">
-            Latest listings added or updated across land and flats
+            জমি ও ফ্ল্যাটে সর্বশেষ যোগ বা হালনাগাদ করা লিস্টিং
           </p>
         </div>
         <div className="flex gap-3 text-xs">
@@ -91,41 +99,41 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
             href="/admin/land-projects"
             className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
           >
-            All plots <ArrowRight aria-hidden="true" className="size-3" />
+            সকল প্লট <ArrowRight aria-hidden="true" className="size-3" />
           </Link>
           <Link
             href="/admin/flat-projects"
             className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
           >
-            All flats <ArrowRight aria-hidden="true" className="size-3" />
+            সকল ফ্ল্যাট <ArrowRight aria-hidden="true" className="size-3" />
           </Link>
         </div>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-muted/40 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          <thead className="border-b border-border bg-muted/40 text-xs font-semibold text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-3">
-                Project
+                প্রকল্প
               </th>
               <th scope="col" className="px-4 py-3">
-                Category
+                ধরন
               </th>
               <th scope="col" className="px-4 py-3">
-                Location
+                অবস্থান
               </th>
               <th scope="col" className="px-4 py-3">
-                Status
+                স্ট্যাটাস
               </th>
               <th scope="col" className="px-4 py-3">
-                Visibility
+                দৃশ্যমানতা
               </th>
               <th scope="col" className="px-4 py-3">
-                Updated
+                হালনাগাদ
               </th>
               <th scope="col" className="px-4 py-3 text-right">
-                Action
+                অ্যাকশন
               </th>
             </tr>
           </thead>
@@ -140,7 +148,7 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
                       <span className="truncate">{project.name}</span>
                       {project.isFeatured ? (
                         <span
-                          title="Featured on Homepage"
+                          title="হোমপেজে ফিচার্ড"
                           className="inline-flex items-center text-primary"
                         >
                           <Sparkles aria-hidden="true" className="size-3.5" />
@@ -161,7 +169,7 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
                       ) : (
                         <Building2 aria-hidden="true" className="size-3" />
                       )}
-                      {isPlot ? 'Land' : 'Flat'}
+                      {isPlot ? 'জমি' : 'ফ্ল্যাট'}
                     </span>
                   </td>
 
@@ -182,7 +190,7 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
                           project.published ? 'bg-secondary' : 'bg-muted-foreground/40'
                         )}
                       />
-                      {project.published ? 'Published' : 'Draft'}
+                      {project.published ? 'প্রকাশিত' : 'খসড়া'}
                     </span>
                   </td>
 
@@ -195,7 +203,7 @@ export function DashboardRecentActivity({ projects }: Readonly<TDashboardRecentA
                       href={project.editHref}
                       className={buttonVariants({ variant: 'outline', size: 'sm' })}
                     >
-                      Edit
+                      সম্পাদনা
                     </Link>
                   </td>
                 </tr>

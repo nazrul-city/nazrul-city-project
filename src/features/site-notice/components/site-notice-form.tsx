@@ -87,7 +87,7 @@ export function SiteNoticeForm({ defaultValues }: Readonly<TSiteNoticeFormProps>
       return;
     }
 
-    setSuccessMessage('Hero notice saved.');
+    setSuccessMessage('হিরো নোটিশ সংরক্ষিত হয়েছে।');
   }
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
@@ -99,7 +99,7 @@ export function SiteNoticeForm({ defaultValues }: Readonly<TSiteNoticeFormProps>
       <form onSubmit={handleFormSubmit} className="flex max-w-2xl flex-col gap-6">
         <FormField
           id="site-notice-message"
-          label="Marquee message"
+          label="মার্কি বার্তা"
           errorId="site-notice-message-error"
           errorMessage={errors.message?.message}
         >
@@ -115,8 +115,8 @@ export function SiteNoticeForm({ defaultValues }: Readonly<TSiteNoticeFormProps>
         </FormField>
 
         <p className="text-sm text-muted-foreground">
-          This text scrolls across the home hero (max 200 characters). Include phone numbers in the
-          message if you want them shown.
+          এই টেক্সটটি হোম হিরোতে স্ক্রল করে দেখানো হয় (সর্বোচ্চ ২০০ অক্ষর)। ফোন নম্বর দেখাতে চাইলে
+          বার্তার মধ্যে অন্তর্ভুক্ত করুন।
         </p>
 
         <label className="flex min-h-11 items-center gap-3 text-base">
@@ -126,7 +126,7 @@ export function SiteNoticeForm({ defaultValues }: Readonly<TSiteNoticeFormProps>
             disabled={isSubmitting}
             {...register('isEnabled')}
           />
-          Show on homepage
+          হোমপেজে দেখান
         </label>
 
         {formError ? (
@@ -136,7 +136,7 @@ export function SiteNoticeForm({ defaultValues }: Readonly<TSiteNoticeFormProps>
         ) : null}
 
         <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving…' : 'Save notice'}
+          {isSubmitting ? 'সংরক্ষণ হচ্ছে…' : 'নোটিশ সংরক্ষণ করুন'}
         </Button>
       </form>
       <SaveSuccessDialog message={successMessage} onClose={handleSuccessClose} />

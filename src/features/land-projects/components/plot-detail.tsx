@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ProjectImageCarousel } from '@/components/shared/project-image-carousel';
+import { Reveal } from '@/components/shared/reveal';
 import { RichText } from '@/components/shared/rich-text';
 import { SpecialOfferBanner } from '@/components/shared/special-offer-banner';
 import { PlotCtaBar } from '@/features/land-projects/components/plot-cta-bar';
@@ -22,7 +23,6 @@ import { PLOT_STATUS_OPTIONS } from '@/features/land-projects/components/plot-fo
 import type { getPublishedPlot } from '@/features/land-projects/queries';
 import { isGoogleMapsEmbedUrl } from '@/utils/google-maps-embed';
 import { readYoutubeVideoId } from '@/utils/project-listing-fields';
-import { Separator } from '@/components/ui/separator';
 
 type TPlotDetailProps = {
   plot: NonNullable<Awaited<ReturnType<typeof getPublishedPlot>>>;
@@ -115,63 +115,73 @@ export function PlotDetail({ plot }: Readonly<TPlotDetailProps>) {
   const facilityCount = `${toBengaliDigits(plot.facilities.length)}+`;
 
   return (
-    <article className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-8 pb-24 md:pb-8">
-      {images.length > 0 ? (
-        <div className="relative">
-          <ProjectImageCarousel title={plot.name} images={images} />
-          <p className="pointer-events-none absolute top-3 left-3 rounded-full bg-primary/50 px-3 py-1 text-base font-medium text-primary-foreground backdrop-blur-sm">
-            {statusLabel}
-          </p>
-        </div>
-      ) : null}
-
-      <header className="flex flex-col gap-2">
-        <h1>{plot.name}</h1>
-        {plot.shortIntro ? <p className="text-base">{plot.shortIntro}</p> : null}
-        <p className="flex items-center gap-2 text-base text-muted-foreground">
-          <MapIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-          {plot.district}
-        </p>
-        {plot.installmentFacility ? (
-          <p className="flex items-start gap-2 text-base text-muted-foreground">
-            <WalletIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
-            {plot.installmentFacility}
-          </p>
+    <article className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-8 pb-24 md:gap-16 md:pb-8">
+      {/*
+        Two spacing levels: items inside one group sit 24px apart (gap-6),
+        separate sections sit 48–64px apart (article gap), so each section's start is clear.
+      */}
+      <div className="flex flex-col gap-6">
+        {images.length > 0 ? (
+          <div className="relative">
+            <ProjectImageCarousel title={plot.name} images={images} />
+            <p className="pointer-events-none absolute top-3 left-3 rounded-full bg-primary/50 px-3 py-1 text-base font-medium text-primary-foreground backdrop-blur-sm">
+              {statusLabel}
+            </p>
+          </div>
         ) : null}
-      </header>
 
-      <dl className="grid grid-cols-3 gap-3">
-        <PlotFact
-          label="জমির পরিমাণ"
-          value={plot.landAreaSize}
-          icon={<MountainIcon aria-hidden="true" className="size-5" />}
-        />
-        <PlotFact
-          label="শতাংশ মূল্য"
-          value={plot.shotangshoPrice}
-          icon={<CoinsIcon aria-hidden="true" className="size-5" />}
-        />
-        <PlotFact
-          label="সুবিধা"
-          value={facilityCount}
-          icon={<UsersIcon aria-hidden="true" className="size-5" />}
-        />
-      </dl>
+        <Reveal>
+          <header className="flex flex-col gap-2">
+            <h1>{plot.name}</h1>
+            {plot.shortIntro ? <p className="text-base">{plot.shortIntro}</p> : null}
+            <p className="flex items-center gap-2 text-base text-muted-foreground">
+              <MapIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              {plot.district}
+            </p>
+            {plot.installmentFacility ? (
+              <p className="flex items-start gap-2 text-base text-muted-foreground">
+                <WalletIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+                {plot.installmentFacility}
+              </p>
+            ) : null}
+          </header>
+        </Reveal>
 
-      <Separator />
+        <Reveal>
+          <dl className="grid grid-cols-3 gap-3">
+            <PlotFact
+              label="জমির পরিমাণ"
+              value={plot.landAreaSize}
+              icon={<MountainIcon aria-hidden="true" className="size-5" />}
+            />
+            <PlotFact
+              label="শতাংশ মূল্য"
+              value={plot.shotangshoPrice}
+              icon={<CoinsIcon aria-hidden="true" className="size-5" />}
+            />
+            <PlotFact
+              label="সুবিধা"
+              value={facilityCount}
+              icon={<UsersIcon aria-hidden="true" className="size-5" />}
+            />
+          </dl>
+        </Reveal>
+      </div>
 
-      <section className="flex w-full flex-col gap-3" aria-labelledby="plot-overview-title">
-        <div className="flex flex-col gap-1">
-          <p className="text-base font-medium text-primary">প্রকল্পের পরিচিতি</p>
-          <h2 id="plot-overview-title">{plot.title}</h2>
-        </div>
-        <RichText html={plot.description} />
-      </section>
+      <Reveal>
+        <section className="flex w-full flex-col gap-3" aria-labelledby="plot-overview-title">
+          <div className="flex flex-col gap-1">
+            <p className="text-base font-medium text-primary">প্রকল্পের পরিচিতি</p>
+            <h2 id="plot-overview-title">{plot.title}</h2>
+          </div>
+          <RichText html={plot.description} />
+        </section>
+      </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <Reveal className="grid gap-12 md:grid-cols-2 md:gap-8">
         {plot.facilities.length > 0 ? (
           <section className="flex flex-col gap-3">
-            <h3>সুবিধা</h3>
+            <h2>সুবিধা</h2>
             <ul className="flex flex-col gap-2">
               {plot.facilities.map((facility) => (
                 <li key={facility} className="flex items-start gap-2 text-base">
@@ -184,7 +194,7 @@ export function PlotDetail({ plot }: Readonly<TPlotDetailProps>) {
         ) : null}
 
         <section className="flex flex-col gap-3">
-          <h3>প্রকল্পের অবস্থান</h3>
+          <h2>প্রকল্পের অবস্থান</h2>
           <p className="flex items-start gap-2 text-base">
             <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             {plot.address}
@@ -214,26 +224,31 @@ export function PlotDetail({ plot }: Readonly<TPlotDetailProps>) {
             </a>
           ) : null}
         </section>
-      </div>
+      </Reveal>
 
       {videoId ? (
-        <section className="flex flex-col gap-3">
-          <h3>প্রকল্পের কিছু মুহূর্ত</h3>
-          <iframe
-            title={`${plot.name} video`}
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1`}
-            className="aspect-video w-full rounded-xl border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            // allowFullScreen
-            loading="lazy"
-          />
-        </section>
+        <Reveal>
+          <section className="flex flex-col gap-3">
+            <h2>প্রকল্পের কিছু মুহূর্ত</h2>
+            <iframe
+              title={`${plot.name} video`}
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1`}
+              className="aspect-video w-full rounded-xl border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              // allowFullScreen
+              loading="lazy"
+            />
+          </section>
+        </Reveal>
       ) : null}
 
-      <PlotTrustRow />
-      <PlotDriveLink driveLink={plot.driveLink} />
-      <SpecialOfferBanner offer={plot.specialOffer} />
+      {/* One wrapper: the drive link and offer may render nothing, and an empty Reveal would add a stray gap. */}
+      <Reveal className="flex flex-col gap-6">
+        <PlotTrustRow />
+        <PlotDriveLink driveLink={plot.driveLink} />
+        <SpecialOfferBanner offer={plot.specialOffer} />
+      </Reveal>
       <PlotCtaBar name={plot.name} />
     </article>
   );

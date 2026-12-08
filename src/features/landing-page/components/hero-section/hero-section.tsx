@@ -1,28 +1,34 @@
-import Image from 'next/image';
+import { ArrowRight, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { Marquee } from '@/components/shared/marquee';
+import { Reveal } from '@/components/shared/reveal';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import {
-  FeaturedHeroCard,
-  type TFeaturedHeroCardProps,
-} from '@/features/landing-page/components/hero-section/featured-hero-card';
-import { HeroCtaButton } from './hero-cta-button';
-import { HeroStats, type THeroStatItem } from './hero-stats';
-import { Marquee } from '@/components/shared/marquee';
+import { HERO_LOCATION } from '@/features/landing-page/constants/hero';
 import type { TSiteNotice } from '@/features/site-notice/queries';
+import { cn } from '@/lib/utils';
+import { HeroCtaButton } from './hero-cta-button';
+import { HeroGateIllustration } from './hero-gate-illustration';
+import { HeroStats, type THeroStatItem } from './hero-stats';
 
-export type THeroPropertyCard = TFeaturedHeroCardProps;
+/** Size and motion shared by both hero buttons, so they always match. */
+const HERO_BUTTON_CLASS =
+  'h-11 gap-1.5 rounded-lg px-4 text-sm font-semibold transition-transform duration-200 hover:scale-102 active:scale-98 md:h-13 md:gap-2 md:rounded-xl md:px-6 md:text-base';
+
+const DEFAULT_TITLE = (
+  <>
+    এমন একটি জায়গা খুঁজে নিন, <span className="block text-primary">যা বাড়ির মতো মনে হয়।</span>
+  </>
+);
 
 export type THeroSectionProps = {
-  backgroundImageSrc?: string;
   eyebrow?: string;
   title?: ReactNode;
   description?: string;
   ctaText?: string;
   ctaHref?: string;
-  propertyCard?: THeroPropertyCard | null;
+  /** Number dialled by the secondary "call" button. The button is hidden when empty. */
+  callPhone?: string;
   marqueeNotice?: TSiteNotice | null;
   stats?: readonly THeroStatItem[];
   showStats?: boolean;
@@ -30,107 +36,107 @@ export type THeroSectionProps = {
 };
 
 export function HeroSection({
-  backgroundImageSrc = '/images/landing-page/hero-bg.jpeg',
   eyebrow = 'প্লট, ফ্ল্যাট ও জমি',
-  title = 'এমন একটি জায়গা খুঁজে নিন যা বাড়ির মতো মনে হয়।',
+  title = DEFAULT_TITLE,
   description = 'স্বচ্ছ মূল্য নির্ধারণ, যাচাইকৃত দলিল এবং প্রথম পরিদর্শন থেকে হস্তান্তর পর্যন্ত একটি নির্বিঘ্ন প্রক্রিয়া। আত্মবিশ্বাসের সাথে প্রধান আবাসিক প্লট এবং প্রিমিয়াম ইউনিটে বিনিয়োগ করুন।',
-  ctaText = 'জমি ও ফ্ল্যাট দেখুন',
+  ctaText = 'জমি, প্লট ও ফ্ল্যাট দেখুন',
   ctaHref = '#services',
-  propertyCard = null,
+  callPhone,
   marqueeNotice = null,
   stats,
   showStats = true,
   className,
-}: THeroSectionProps) {
+}: Readonly<THeroSectionProps>) {
   const showMarquee =
     marqueeNotice !== null && marqueeNotice.isEnabled && marqueeNotice.message.trim().length > 0;
 
   return (
-    <div className="relative">
-      <section
-        id="hero"
-        aria-labelledby="hero-heading"
-        className={cn(
-          'relative flex min-h-[88vh] w-full items-center overflow-hidden bg-background pb-12 md:min-h-[92vh] md:pb-16 lg:min-h-[96vh] lg:pb-20',
-          className
-        )}
-      >
-        <Image
-          src={backgroundImageSrc}
-          alt="Nazrul City Properties Overview"
-          fill
-          priority
-          sizes="100vw"
-          className="scale-100 object-cover object-center blur-xs md:object-right"
-        />
+    // pt-18 keeps the content clear of the fixed navbar (h-18).
+    // At least 90% of the screen tall; my-auto on the content centers it in the space left.
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className={cn('flex min-h-[95dvh] w-full flex-col bg-background pt-18', className)}
+    >
+      {showMarquee ? (
+        <div className="border-b border-border/50 bg-muted/50 py-2.5">
+          <Marquee
+            speed={50}
+            gap={100}
+            pauseOnHover
+            className="text-xs font-semibold tracking-wider text-primary uppercase md:text-sm"
+          >
+            <p>{marqueeNotice.message.trim()}</p>
+          </Marquee>
+        </div>
+      ) : null}
 
-        <div
-          className="absolute inset-0 bg-foreground/50 dark:bg-background/70"
-          aria-hidden="true"
-        />
-
-        {showMarquee ? (
-          <div className="absolute top-18 right-0 left-0 z-10 border-b border-border/20 bg-background/30 py-2.5 backdrop-blur-sm">
-            <Marquee
-              speed={50}
-              gap={100}
-              pauseOnHover
-              className="text-xs font-semibold tracking-wider text-primary uppercase md:text-sm"
-            >
-              <p>{marqueeNotice.message.trim()}</p>
-            </Marquee>
-          </div>
-        ) : null}
-
-        <div className="relative mx-auto flex w-full max-w-6xl flex-col justify-between gap-10 px-4 pt-32 pb-20 md:flex-row md:items-end md:gap-8 md:px-6 md:pt-36 md:pb-24 lg:px-8 lg:pt-40 lg:pb-28">
-          <div className="flex max-w-2xl flex-col items-start gap-5 md:max-w-xl lg:max-w-2xl">
+      <div className="mx-auto my-auto grid w-full max-w-6xl gap-10 px-4 py-10 md:px-6 md:py-14 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-12 lg:px-8 lg:py-16">
+        <div className="contents lg:flex lg:flex-col lg:items-start lg:gap-5">
+          <div className="flex flex-col items-start gap-5">
             {eyebrow ? (
-              <div className="relative inline-flex items-center justify-center overflow-hidden rounded-full p-0.75 shadow-xs">
+              <p className="relative inline-flex animate-fade-up overflow-hidden rounded-full bg-primary/20 p-0.5 text-xs font-semibold text-accent-foreground">
                 <BorderBeam />
-                <div className="relative inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/90 px-3.5 py-1 text-xs font-medium text-foreground backdrop-blur-md">
-                  <span className="font-semibold">{eyebrow}</span>
-                </div>
-              </div>
+                <span className="relative inline-flex items-center gap-2 rounded-full bg-accent py-1 pr-3.5 pl-1">
+                  <span className="rounded-full bg-primary px-2.5 py-0.5 text-primary-foreground">
+                    {HERO_LOCATION}
+                  </span>
+                  <span>{eyebrow}</span>
+                </span>
+              </p>
             ) : null}
 
-            <h1
-              id="hero-heading"
-              className="font-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-white md:text-5xl lg:text-6xl"
-            >
+            {/* No entrance animation: the heading is the first thing to paint (LCP). */}
+            <h1 id="hero-heading" className="text-balance">
               {title}
             </h1>
 
             {description ? (
-              <p className="max-w-xl text-base leading-relaxed text-foreground text-white md:text-lg">
+              <p className="max-w-xl animate-fade-up text-base leading-relaxed text-muted-foreground stagger-1 md:text-lg">
                 {description}
               </p>
             ) : null}
 
-            <div className="pt-2">
+            <div className="flex animate-fade-up flex-wrap gap-3 pt-2 stagger-2">
               <HeroCtaButton
                 href={ctaHref}
-                className={cn(
-                  buttonVariants({
-                    className:
-                      'group h-11 gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] md:h-13 md:gap-2 md:rounded-xl md:px-6 md:text-base md:shadow-lg',
-                  })
-                )}
+                className={cn(buttonVariants(), HERO_BUTTON_CLASS, 'group shadow-md')}
               >
                 <span>{ctaText}</span>
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:size-4" />
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5 md:size-5"
+                  aria-hidden="true"
+                />
               </HeroCtaButton>
+
+              {callPhone ? (
+                <a
+                  href={`tel:${callPhone}`}
+                  aria-label={`কল করুন ${callPhone}`}
+                  className={cn(buttonVariants({ variant: 'outline' }), HERO_BUTTON_CLASS)}
+                >
+                  <Phone className="size-4 md:size-5" aria-hidden="true" />
+                  <span>কল করুন</span>
+                </a>
+              ) : null}
             </div>
           </div>
 
-          {propertyCard ? <FeaturedHeroCard {...propertyCard} /> : null}
+          {showStats ? (
+            <HeroStats
+              stats={stats}
+              className="order-3 animate-fade-up border-t border-border pt-6 stagger-3 lg:order-none lg:mt-3"
+            />
+          ) : null}
         </div>
-      </section>
 
-      {showStats ? (
-        <div className="relative z-10 mx-auto -mt-10 max-w-6xl px-4 md:-mt-14 md:px-6 lg:-mt-16 lg:px-8">
-          <HeroStats stats={stats} />
-        </div>
-      ) : null}
-    </div>
+        {/* Reveal holds the gate animation until the scene scrolls into view (phones). */}
+        <Reveal className="order-2 lg:order-none">
+          <div className="aspect-3/2 w-full animate-fade-up overflow-hidden rounded-3xl border border-border bg-illustration-backdrop shadow-xs stagger-2 lg:aspect-4/3">
+            <HeroGateIllustration className="size-full" />
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +34,7 @@ export function PageCtaSection({
 }: Readonly<TPageCtaSectionProps>) {
   return (
     <SectionLayout id={id} aria-labelledby={headingId} needTopPadding={needTopPadding}>
-      <div className="flex flex-col gap-6 rounded-md bg-accent p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
+      <Reveal className="flex flex-col gap-6 rounded-md bg-accent p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
         <div className="max-w-prose">
           <h2 id={headingId} className="text-balance text-foreground">
             {heading}
@@ -56,7 +57,7 @@ export function PageCtaSection({
             </Link>
           ))}
         </div>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

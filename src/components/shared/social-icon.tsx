@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-export type TSocialIcon = 'facebook' | 'instagram' | 'youtube' | 'whatsapp';
+export type TSocialIcon = 'facebook' | 'instagram' | 'youtube' | 'tiktok' | 'whatsapp';
 
 type TSocialIconProps = {
   name: TSocialIcon;
@@ -14,6 +14,7 @@ const SOCIAL_ICON_MASK = {
   facebook: '[mask-image:url(/svg-icon/facebook.svg)]',
   instagram: '[mask-image:url(/svg-icon/instagram.svg)]',
   youtube: '[mask-image:url(/svg-icon/youtube.svg)]',
+  tiktok: '[mask-image:url(/svg-icon/tiktok.svg)]',
   whatsapp: '[mask-image:url(/svg-icon/whatsapp.svg)]',
 } as const satisfies Record<TSocialIcon, string>;
 

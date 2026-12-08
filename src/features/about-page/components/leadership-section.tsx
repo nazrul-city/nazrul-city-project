@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
+import { getStaggerClass } from '@/utils/stagger-class';
 
 const LEADERS = [
   {
@@ -31,14 +33,16 @@ const LEADERS = [
 export function LeadershipSection() {
   return (
     <SectionLayout aria-labelledby="leadership-heading">
-      <div className="flex flex-col items-center gap-3 text-center">
+      <Reveal className="flex flex-col items-center gap-3 text-center">
         <h2 id="leadership-heading">আমাদের নেতৃত্ব</h2>
-      </div>
+      </Reveal>
 
       <ul className="mt-8 grid list-none grid-cols-2 gap-6 md:mt-10 lg:grid-cols-4 lg:gap-8">
-        {LEADERS.map((leader) => (
+        {LEADERS.map((leader, index) => (
           <li key={leader.id}>
-            <LeaderCard image={leader.image} name={leader.name} role={leader.role} />
+            <Reveal className={getStaggerClass(index)}>
+              <LeaderCard image={leader.image} name={leader.name} role={leader.role} />
+            </Reveal>
           </li>
         ))}
       </ul>

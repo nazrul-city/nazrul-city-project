@@ -1,4 +1,5 @@
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { SITE_CONFIG } from '@/config/site';
 import { ContactForm } from '@/features/landing-page/components/contact-section/contact-form';
 import { OfficeHoursStatus } from '@/features/landing-page/components/contact-section/office-hours-status';
@@ -6,23 +7,25 @@ import { OfficeHoursStatus } from '@/features/landing-page/components/contact-se
 export function ContactSection() {
   return (
     <SectionLayout id="contact" aria-labelledby="contact-heading">
-      <header className="mx-auto flex max-w-xl flex-col items-center gap-4 py-6 text-center">
-        <h2
-          id="contact-heading"
-          className="text-3xl leading-tight font-bold text-foreground md:text-4xl"
-        >
-          যোগাযোগ করুন
-        </h2>
-        <p className="mt-1 max-w-prose text-base text-muted-foreground md:text-lg">
-          প্লট, ফ্ল্যাট অথবা জমি সম্পর্কে আরও জানতে আমাদের সঙ্গে সরাসরি যোগাযোগ করুন। আপনার তথ্য
-          পাঠান, আমরা দ্রুত সময়ের মধ্যে ফোন অথবা হোয়াটসঅ্যাপে যোগাযোগ করব।
-        </p>
-      </header>
+      <Reveal>
+        <header className="mx-auto flex max-w-xl flex-col items-center gap-4 py-6 text-center">
+          <h2
+            id="contact-heading"
+            className="text-3xl leading-tight font-bold text-foreground md:text-4xl"
+          >
+            যোগাযোগ করুন
+          </h2>
+          <p className="mt-1 max-w-prose text-base text-muted-foreground md:text-lg">
+            প্লট, ফ্ল্যাট অথবা জমি সম্পর্কে আরও জানতে আমাদের সঙ্গে সরাসরি যোগাযোগ করুন। আপনার তথ্য
+            পাঠান, আমরা দ্রুত সময়ের মধ্যে ফোন অথবা হোয়াটসঅ্যাপে যোগাযোগ করব।
+          </p>
+        </header>
+      </Reveal>
 
-      <div className="mt-8 grid items-stretch gap-6 lg:mt-10 lg:grid-cols-2">
+      <Reveal className="mt-8 grid items-stretch gap-6 lg:mt-10 lg:grid-cols-2">
         <ContactForm />
         <CorporateOfficeMap />
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

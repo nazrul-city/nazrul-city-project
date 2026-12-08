@@ -49,7 +49,7 @@ export function PhotoGalleryInteractive({ photos }: Readonly<TPhotoGalleryIntera
     <>
       {/* Category Filter Select */}
       <div className="mb-6 flex items-center justify-start md:mb-8">
-        <div className="w-full sm:w-72">
+        <div className="w-full md:w-72">
           <Select
             items={GALLERY_CATEGORIES}
             value={selectedCategory}
@@ -84,11 +84,11 @@ export function PhotoGalleryInteractive({ photos }: Readonly<TPhotoGalleryIntera
 
       {/* Grid of Photos */}
       {filteredPhotos.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center text-muted-foreground">
-          <p className="text-sm md:text-base">এই ক্যাটাগরিতে এখনও কোনো ছবি যুক্ত করা হয়নি।</p>
+        <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border py-12 text-center text-muted-foreground">
+          <p className="text-base">এই ক্যাটাগরিতে এখনও কোনো ছবি যুক্ত করা হয়নি।</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {filteredPhotos.map((photo) => (
             <PhotoCard key={photo.id} photo={photo} onSelect={handleSelectPhoto} />
           ))}

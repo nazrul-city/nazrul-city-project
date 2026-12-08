@@ -5,8 +5,8 @@ import { SiteContactForm } from '@/features/site-contact';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Website contact',
-  description: 'Website contact details in the Nazrul City admin.',
+  title: 'ওয়েবসাইট যোগাযোগ | অ্যাডমিন প্যানেল',
+  description: 'নজরুল সিটি অ্যাডমিন প্যানেলে ওয়েবসাইটের যোগাযোগ তথ্য।',
   robots: { index: false, follow: false },
 };
 
@@ -16,9 +16,9 @@ export default async function WebsiteContactPage() {
   return (
     <section className="flex flex-1 flex-col gap-6 p-4">
       <div className="flex flex-col gap-2">
-        <h1>Website contact</h1>
+        <h1>ওয়েবসাইট যোগাযোগ</h1>
         <p className="max-w-prose text-base text-muted-foreground">
-          Edit the phone numbers, WhatsApp number, and email shown across the public website.
+          পাবলিক ওয়েবসাইটে দেখানো ফোন নম্বর, হোয়াটসঅ্যাপ নম্বর এবং ইমেইল ঠিকানা সম্পাদনা করুন।
         </p>
       </div>
       <SiteContactForm defaultValues={defaultValues} />

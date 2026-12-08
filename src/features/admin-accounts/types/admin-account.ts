@@ -22,6 +22,6 @@ export type TCreateAdminResult =
 export type TAdminActionResult = { ok: true } | { ok: false; message: string };
 
 export const ADMIN_ACCOUNT_ROLE_LABELS = {
-  ADMIN: 'Admin',
-  SUPER_ADMIN: 'Super admin',
+  ADMIN: 'অ্যাডমিন',
+  SUPER_ADMIN: 'সুপার অ্যাডমিন',
 } as const satisfies Record<TAdminRole, string>;

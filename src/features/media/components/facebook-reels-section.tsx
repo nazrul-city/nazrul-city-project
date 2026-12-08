@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { SectionLayout } from '@/components/layout/section-layout';
+import { Reveal } from '@/components/shared/reveal';
 import { SocialIcon } from '@/components/shared/social-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -13,36 +14,28 @@ type TFacebookReelsSectionProps = {
 
 export function FacebookReelsSection({ reels }: Readonly<TFacebookReelsSectionProps>) {
   return (
-    <SectionLayout
-      id="facebook-reels"
-      aria-labelledby="reels-heading"
-      needTopPadding
-      className="bg-muted/40"
-    >
-      {/* Section Header */}
-      <div className="mb-6 md:mb-8">
-        <div className="flex items-center gap-2.5">
-          <span className="h-6 w-1 rounded-full bg-primary md:h-7 md:w-1.5" aria-hidden="true" />
-          <h2 id="reels-heading" className="font-extrabold tracking-tight text-foreground">
-            শীর্ষ ৫টি ফেসবুক রিলস
-          </h2>
-        </div>
-        <p className="mt-1 text-sm font-medium text-muted-foreground md:text-base">
+    <SectionLayout id="facebook-reels" aria-labelledby="reels-heading" needTopPadding>
+      {/* Section Header — same centered pattern as the home page sections */}
+      <Reveal className="mb-8 md:mb-10">
+        <h2 id="reels-heading" className="text-center text-balance">
+          শীর্ষ ৫টি ফেসবুক রিলস
+        </h2>
+        <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
           আমাদের সর্বাধিক দেখা ৫টি রিলস
         </p>
-      </div>
+      </Reveal>
 
       {/* Grid of Reels */}
       {reels.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center text-muted-foreground">
-          <p className="text-sm md:text-base">শীঘ্রই আমাদের জনপ্রিয় রিলস যুক্ত করা হবে।</p>
-        </div>
+        <Reveal className="flex flex-col items-center justify-center rounded-md border border-dashed border-border py-12 text-center text-muted-foreground">
+          <p className="text-base">শীঘ্রই আমাদের জনপ্রিয় রিলস যুক্ত করা হবে।</p>
+        </Reveal>
       ) : (
         <ReelsInteractiveGrid reels={reels} />
       )}
 
       {/* Bottom CTA to Facebook Reels Page */}
-      <div className="mt-8 flex justify-center md:mt-10">
+      <Reveal className="mt-8 flex justify-center md:mt-10">
         <a
           href={FACEBOOK_REELS_PAGE_URL}
           target="_blank"
@@ -56,7 +49,7 @@ export function FacebookReelsSection({ reels }: Readonly<TFacebookReelsSectionPr
           <span>আরও রিলস দেখুন</span>
           <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
         </a>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

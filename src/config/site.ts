@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: 'Nazrul City',
+  name: 'নজরুল সিটি',
   tagline: 'আমাদের সিটি, শান্তির ঘাঁটি',
   description:
     'রিয়েল এস্টেট ব্যবসা — যাচাই করা জমি, প্লট ও ফ্ল্যাট কেনা-বেচা, সৎ দাম এবং পরিষ্কার কাগজপত্রসহ।',
@@ -19,6 +19,7 @@ export const SITE_CONFIG = {
     facebook: 'https://www.facebook.com/nazrulcity1',
     instagram: 'https://instagram.com/nazrulcity',
     youtube: 'https://youtube.com/@nazrulcity',
+    tiktok: 'https://www.tiktok.com/@nazrulcity',
   },
 } as const;
 
@@ -28,5 +29,6 @@ export const PUBLIC_NAV_ITEMS = [
   { label: 'প্লট', href: '/plots' },
   { label: 'ফ্ল্যাট', href: '/flats' },
   { label: 'মিডিয়া', href: '/media' },
-  { label: 'কাজের পদ্ধতি', href: '#how-we-work' },
+  { label: 'সাধারণ জিজ্ঞাসা', href: '#faq' },
+  // { label: 'কাজের পদ্ধতি', href: '#how-we-work' },
 ] as const;

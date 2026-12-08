@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { SectionLayout } from '@/components/layout/section-layout';
+import { Reveal } from '@/components/shared/reveal';
 import { SocialIcon } from '@/components/shared/social-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { SITE_CONFIG } from '@/config/site';
@@ -13,38 +14,30 @@ type TPodcastSectionProps = {
 
 export function PodcastSection({ podcasts }: Readonly<TPodcastSectionProps>) {
   return (
-    <SectionLayout
-      id="client-podcasts"
-      aria-labelledby="podcasts-heading"
-      needTopPadding
-      className="bg-muted/30"
-    >
-      {/* Section Header */}
-      <div className="mb-6 md:mb-8">
-        <div className="flex items-center gap-2.5">
-          <span className="h-6 w-1 rounded-full bg-primary md:h-7 md:w-1.5" aria-hidden="true" />
-          <h2 id="podcasts-heading" className="font-extrabold tracking-tight text-foreground">
-            গ্রাহক সাক্ষাৎকার ও পডকাস্ট
-          </h2>
-        </div>
-        <p className="mt-1 text-sm font-medium text-muted-foreground md:text-base">
+    <SectionLayout id="client-podcasts" aria-labelledby="podcasts-heading">
+      {/* Section Header — same centered pattern as the home page sections */}
+      <Reveal className="mb-8 md:mb-10">
+        <h2 id="podcasts-heading" className="text-center text-balance">
+          গ্রাহক সাক্ষাৎকার ও পডকাস্ট
+        </h2>
+        <p className="mx-auto mt-2 max-w-prose text-center text-base text-muted-foreground">
           নজরুল সিটিতে প্লট ও ফ্ল্যাট ক্রেতাদের বাস্তব অভিজ্ঞতা এবং বিশেষ আলোচনা
         </p>
-      </div>
+      </Reveal>
 
       {/* Marquee or Empty State */}
-      {podcasts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center text-muted-foreground">
-          <p className="text-sm md:text-base">
-            শীঘ্রই আমাদের পডকাস্ট ও গ্রাহক সাক্ষাৎকার যুক্ত করা হবে।
-          </p>
-        </div>
-      ) : (
-        <PodcastMarqueeInteractive podcasts={podcasts} />
-      )}
+      <Reveal>
+        {podcasts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border py-12 text-center text-muted-foreground">
+            <p className="text-base">শীঘ্রই আমাদের পডকাস্ট ও গ্রাহক সাক্ষাৎকার যুক্ত করা হবে।</p>
+          </div>
+        ) : (
+          <PodcastMarqueeInteractive podcasts={podcasts} />
+        )}
+      </Reveal>
 
       {/* Bottom CTA to Official YouTube Channel */}
-      <div className="mt-8 flex justify-center md:mt-10">
+      <Reveal className="mt-8 flex justify-center md:mt-10">
         <a
           href={SITE_CONFIG.social.youtube}
           target="_blank"
@@ -58,7 +51,7 @@ export function PodcastSection({ podcasts }: Readonly<TPodcastSectionProps>) {
           <span> আরও সাক্ষাৎকার দেখুন</span>
           <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
         </a>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }

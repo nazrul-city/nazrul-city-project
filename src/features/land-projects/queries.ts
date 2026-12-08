@@ -73,6 +73,7 @@ export async function listPublishedPlots() {
         status: true,
         district: true,
         shotangshoPrice: true,
+        isFeatured: true,
         images: {
           orderBy: { sortOrder: 'asc' },
           take: 1,
@@ -89,6 +90,7 @@ export async function listPublishedPlots() {
       district: plot.district,
       price: plot.shotangshoPrice,
       imageUrl: plot.images[0]?.imageUrl ?? null,
+      isFeatured: plot.isFeatured,
     }));
   } catch {
     return [];

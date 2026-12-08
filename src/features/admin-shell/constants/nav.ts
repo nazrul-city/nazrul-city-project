@@ -10,6 +10,7 @@ import {
   Users,
   Video,
   Images,
+  LayoutGrid,
   Mic,
   type LucideIcon,
 } from 'lucide-react';
@@ -29,6 +30,7 @@ export const ADMIN_NAV_ITEMS = [
   { href: '/admin/leads', label: 'Leads', icon: Inbox },
   { href: '/admin/site-notice', label: 'Hero notice', icon: Megaphone },
   { href: '/admin/hero-stats', label: 'Hero stats', icon: BarChart3 },
+  { href: '/admin/home-services', label: 'Home services', icon: LayoutGrid },
   { href: '/admin/contact', label: 'Website contact', icon: Phone },
   { href: '/admin/team', label: 'Team photos', icon: Users },
   { href: '/admin/facebook-reels', label: 'Facebook reels', icon: Video },

@@ -6,7 +6,11 @@ const uploadResponseSchema = z.object({
   secure_url: z.string().url(),
 });
 
-export async function uploadTeamImageToCloudinary(file: File): Promise<string> {
+/**
+ * Uploads one image straight from the browser to Cloudinary (unsigned preset) and returns its URL.
+ * Shared by admin features that store a single image (team photos, home services).
+ */
+export async function uploadImageToCloudinary(file: File): Promise<string> {
   const cloudName = clientEnv.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
   const uploadPreset = clientEnv.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 

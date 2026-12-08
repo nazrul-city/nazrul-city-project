@@ -59,16 +59,16 @@ export function DeleteTeamImageDialog({ image, onDeleted }: Readonly<TDeleteTeam
       <AlertDialogTrigger
         render={
           <Button type="button" variant="destructive" size="sm" disabled={isDeleting}>
-            Delete
+            মুছুন
           </Button>
         }
       />
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete this photo?</AlertDialogTitle>
+          <AlertDialogTitle>এই ফটোটি মুছে ফেলবেন?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently removes the photo from Cloudinary and the About page. This action
-            cannot be undone.
+            এটি Cloudinary এবং &ldquo;আমাদের সম্পর্কে&rdquo; পাতা থেকে ফটোটি স্থায়ীভাবে সরিয়ে
+            দেবে। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -79,14 +79,14 @@ export function DeleteTeamImageDialog({ image, onDeleted }: Readonly<TDeleteTeam
         ) : null}
 
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>বাতিল</AlertDialogCancel>
           <Button
             type="button"
             variant="destructive"
             disabled={isDeleting}
             onClick={handleConfirmDelete}
           >
-            {isDeleting ? 'Deleting…' : 'Delete photo'}
+            {isDeleting ? 'মুছছে…' : 'ফটো মুছুন'}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

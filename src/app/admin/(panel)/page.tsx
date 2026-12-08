@@ -4,8 +4,8 @@ import { AdminDashboardView, readDashboardData } from '@/features/admin-dashboar
 import { readActiveAdmin } from '@/lib/auth';
 
 export const metadata: Metadata = {
-  title: 'Dashboard',
-  description: 'Nazrul City admin dashboard.',
+  title: 'ড্যাশবোর্ড',
+  description: 'নজরুল সিটি অ্যাডমিন ড্যাশবোর্ড।',
   robots: { index: false, follow: false },
 };
 

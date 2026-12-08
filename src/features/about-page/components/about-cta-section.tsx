@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { SectionLayout } from '@/components/layout';
+import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { resolvePublicHref } from '@/utils/public-href';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const CTA_LINKS = [
   // {
@@ -23,7 +24,7 @@ const CTA_LINKS = [
 export function AboutCtaSection() {
   return (
     <SectionLayout id="about-cta" aria-labelledby="about-cta-heading">
-      <div className="flex flex-col gap-6 rounded-md bg-accent p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
+      <Reveal className="flex flex-col gap-6 rounded-md bg-accent p-6 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
         <div className="max-w-prose">
           <h2 id="about-cta-heading" className="text-balance text-foreground">
             আপনার স্বপ্নের বাড়ি পেতে আমাদের সাথে যোগাযোগ করুন
@@ -40,7 +41,7 @@ export function AboutCtaSection() {
             <CtaLink key={link.id} href={link.href} label={link.label} variant={link.variant} />
           ))}
         </div>
-      </div>
+      </Reveal>
     </SectionLayout>
   );
 }
@@ -55,7 +56,7 @@ function CtaLink({ href, label, variant }: Readonly<TCtaLinkProps>) {
   return (
     <Link href={href} className={cn(buttonVariants({ variant }), 'w-full md:w-auto')}>
       {label}
-      <ArrowUpRight className="size-4" />
+      <ArrowRight className="size-4" />
     </Link>
   );
 }

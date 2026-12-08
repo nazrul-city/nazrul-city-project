@@ -1,24 +1,33 @@
 import {
   ContactSection,
   FaqSection,
+  FeaturedProjectSection,
   HeroSection,
   HowWeWorkSection,
   PartnersSection,
   ServicesSection,
   buildHeroStatItems,
 } from '@/features/landing-page';
-import { getFeaturedHeroProject } from '@/features/landing-page/queries';
+import { getSiteContact } from '@/config/site-contact';
+import { getFeaturedProject } from '@/features/landing-page/queries';
 import { getHeroStats, readYearsSinceFounding } from '@/features/hero-stats';
+import { getHomeServices } from '@/features/home-services';
+import { MediaOverviewSection } from '@/features/media';
+import { getHomeMediaPreview } from '@/features/media/queries';
 import { getSiteNotice } from '@/features/site-notice/queries';
 
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [propertyCard, marqueeNotice, heroStats] = await Promise.all([
-    getFeaturedHeroProject(),
-    getSiteNotice(),
-    getHeroStats(),
-  ]);
+  const [marqueeNotice, heroStats, mediaPreview, siteContact, featuredProject, services] =
+    await Promise.all([
+      getSiteNotice(),
+      getHeroStats(),
+      getHomeMediaPreview(),
+      getSiteContact(),
+      getFeaturedProject(),
+      getHomeServices(),
+    ]);
 
   const stats = buildHeroStatItems({
     ...heroStats,
@@ -27,11 +36,23 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col">
-      <HeroSection propertyCard={propertyCard} marqueeNotice={marqueeNotice} stats={stats} />
+      <HeroSection
+        marqueeNotice={marqueeNotice}
+        stats={stats}
+        callPhone={siteContact.primaryPhone}
+      />
 
-      <ServicesSection />
+      <FeaturedProjectSection project={featuredProject} callPhone={siteContact.primaryPhone} />
+
+      {/* Only the first section after the hero gets top padding, so the gap stays even. */}
+      <ServicesSection services={services} needTopPadding={!featuredProject} />
 
       <HowWeWorkSection />
+
+      <MediaOverviewSection
+        featuredPodcast={mediaPreview.featuredPodcast}
+        photos={mediaPreview.photos}
+      />
 
       <FaqSection />
 

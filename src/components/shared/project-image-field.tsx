@@ -113,7 +113,7 @@ function ProjectImageItem({
     setIsDeleting(false);
 
     if (!result.ok) {
-      setDeleteError(result.message ?? 'Could not delete the photo from Cloudinary.');
+      setDeleteError(result.message ?? 'Cloudinary থেকে ছবিটি মুছে ফেলা সম্ভব হয়নি।');
       return;
     }
 
@@ -138,7 +138,7 @@ function ProjectImageItem({
           disabled={disabled || !canMoveUp}
           onClick={handleMoveUp}
         >
-          Move up
+          উপরে নিন
         </Button>
         <Button
           type="button"
@@ -146,22 +146,22 @@ function ProjectImageItem({
           disabled={disabled || !canMoveDown}
           onClick={handleMoveDown}
         >
-          Move down
+          নিচে নিন
         </Button>
         <AlertDialog open={isDialogOpen} onOpenChange={handleOpenChange}>
           <AlertDialogTrigger
             render={
               <Button type="button" variant="destructive" disabled={disabled || isDeleting}>
-                Remove
+                মুছুন
               </Button>
             }
           />
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete this photo?</AlertDialogTitle>
+              <AlertDialogTitle>এই ছবিটি মুছে ফেলবেন?</AlertDialogTitle>
               <AlertDialogDescription>
-                This will permanently delete this photo from Cloudinary CDN. This action cannot be
-                undone.
+                এটি Cloudinary CDN থেকে ছবিটি স্থায়ীভাবে মুছে ফেলবে। এই কাজটি পূর্বাবস্থায় ফেরানো
+                যাবে না।
               </AlertDialogDescription>
             </AlertDialogHeader>
             {deleteError ? (
@@ -170,13 +170,12 @@ function ProjectImageItem({
                   {deleteError}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  You can still remove it from this listing form without deleting it from
-                  Cloudinary.
+                  আপনি চাইলে Cloudinary থেকে না মুছে শুধুমাত্র এই তালিকা থেকে সরিয়ে নিতে পারেন।
                 </p>
               </div>
             ) : null}
             <AlertDialogFooter>
-              <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={isDeleting}>বাতিল</AlertDialogCancel>
               {deleteError ? (
                 <Button
                   type="button"
@@ -184,7 +183,7 @@ function ProjectImageItem({
                   disabled={isDeleting}
                   onClick={handleForceRemove}
                 >
-                  Remove from listing only
+                  শুধুমাত্র তালিকা থেকে সরান
                 </Button>
               ) : null}
               <Button
@@ -193,7 +192,7 @@ function ProjectImageItem({
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
               >
-                {isDeleting ? 'Deleting photo…' : 'Delete photo'}
+                {isDeleting ? 'ছবি মোছা হচ্ছে…' : 'ছবি মুছুন'}
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -208,7 +207,7 @@ async function uploadProjectImage(file: File): Promise<string> {
   const uploadPreset = clientEnv.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 
   if (!cloudName || !uploadPreset) {
-    throw new Error('Image upload is not set up yet.');
+    throw new Error('ছবি আপলোড এখনো সেটআপ করা হয়নি।');
   }
 
   const body = new FormData();
@@ -221,14 +220,14 @@ async function uploadProjectImage(file: File): Promise<string> {
   });
 
   if (!response.ok) {
-    throw new Error('The image could not be uploaded.');
+    throw new Error('ছবিটি আপলোড করা সম্ভব হয়নি।');
   }
 
   const payload: unknown = await response.json();
   const parsed = uploadResponseSchema.safeParse(payload);
 
   if (!parsed.success || !isAllowedProjectImageUrl(parsed.data.secure_url)) {
-    throw new Error('The image could not be uploaded.');
+    throw new Error('ছবিটি আপলোড করা সম্ভব হয়নি।');
   }
 
   return parsed.data.secure_url;
@@ -293,12 +292,12 @@ export function ProjectImageField({
     }
 
     if (imagesRef.current.length + files.length > MAX_PROJECT_IMAGES) {
-      setUploadError('Add no more than 15 images.');
+      setUploadError('সর্বোচ্চ ১৫টি ছবি যোগ করা যাবে।');
       return;
     }
 
     if (files.some((file) => !isProjectImageFile(file))) {
-      setUploadError('Use a JPEG, PNG, or WebP image under 5 MB.');
+      setUploadError('৫ MB-এর কম আকারের JPEG, PNG বা WebP ছবি ব্যবহার করুন।');
       return;
     }
 
@@ -318,7 +317,7 @@ export function ProjectImageField({
         publishImages([...imagesRef.current, ...uploaded]);
       } catch (error) {
         failedRef.current = true;
-        const message = error instanceof Error ? error.message : 'The image could not be uploaded.';
+        const message = error instanceof Error ? error.message : 'ছবিটি আপলোড করা সম্ভব হয়নি।';
         setUploadError(message);
       } finally {
         pendingRef.current -= 1;
@@ -335,15 +334,15 @@ export function ProjectImageField({
   return (
     <div className="flex flex-col gap-3">
       <label htmlFor="project-images" className="text-base font-medium text-foreground">
-        Images
+        প্রকল্পের ছবি
       </label>
-      <p className="text-base text-muted-foreground">
-        Choose up to 15 JPEG, PNG, or WebP images, then click Save. Each file must be 5 MB or
-        smaller. The photo is stored only after it appears below and you save.
+      <p className="text-sm text-muted-foreground md:text-base">
+        সর্বোচ্চ ১৫টি JPEG, PNG বা WebP ছবি নির্বাচন করুন, এরপর সংরক্ষণ বাটনে ক্লিক করুন। প্রতিটি
+        ফাইল সর্বোচ্চ ৫ MB হতে হবে। ছবিটি নিচে প্রদর্শিত হওয়ার পর সংরক্ষণ করলে তা সংরক্ষিত হবে।
       </p>
       {uploadReady ? null : (
-        <p className="text-base text-muted-foreground">
-          Add the Cloudinary settings before uploading images.
+        <p className="text-sm text-muted-foreground md:text-base">
+          ছবি আপলোড করার আগে Cloudinary সেটিংস যুক্ত করুন।
         </p>
       )}
       <input
@@ -355,7 +354,9 @@ export function ProjectImageField({
         className="text-base file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:font-semibold file:text-background"
         onChange={handleFileChange}
       />
-      {isUploading ? <p className="text-base text-muted-foreground">Uploading…</p> : null}
+      {isUploading ? (
+        <p className="text-sm text-muted-foreground md:text-base">আপলোড হচ্ছে…</p>
+      ) : null}
       {message ? (
         <p role="alert" className="text-base text-destructive">
           {message}

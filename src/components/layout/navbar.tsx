@@ -6,12 +6,18 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { PUBLIC_NAV_ITEMS } from '@/config/site';
+import { PUBLIC_NAV_ITEMS, SITE_CONFIG } from '@/config/site';
 import { useHideOnScrollDown } from '@/hooks/use-hide-on-scroll-down';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 import { resolvePublicHref } from '@/utils/public-href';
 import Image from 'next/image';
+
+const MOBILE_MENU_ID = 'mobile-menu';
+
+/** Shared look for the two stacked menu icons (hamburger and close). */
+const MENU_ICON_CLASS_NAME =
+  'absolute inset-0 size-5 transition-[rotate,scale,opacity] duration-(--motion-duration-base) ease-out-soft';
 
 function isNavItemActive(
   href: string,
@@ -110,7 +116,7 @@ export function Navbar() {
         {/* Brand / Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-90"
+          className="group flex items-center gap-1 text-foreground transition-opacity hover:opacity-90"
         >
           {/* Logo image swaps automatically based on theme */}
           <span className="relative size-16 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -132,11 +138,11 @@ export function Navbar() {
             />
           </span>
           <div className="flex flex-col">
-            <span className="font-heading text-sm font-bold tracking-tight text-foreground md:text-base">
-              Nazrul City
+            <span className="font-heading text-sm font-bold text-primary md:text-base">
+              {SITE_CONFIG.name}
             </span>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <span>আমাদের সিটি, শান্তির ঘাঁটি</span>
+              <span>{SITE_CONFIG.tagline}</span>
             </div>
           </div>
         </Link>
@@ -152,7 +158,7 @@ export function Navbar() {
                 onClick={(event) => handleNavLinkClick(event, item.href)}
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
-                  'group relative px-3.5 py-2 text-sm font-medium transition-colors duration-200',
+                  'group relative px-3 py-2 text-sm font-medium transition-colors duration-200',
                   isActive
                     ? 'font-semibold text-foreground'
                     : 'text-muted-foreground hover:text-accent-foreground'
@@ -183,8 +189,8 @@ export function Navbar() {
             onClick={(event) => handleNavLinkClick(event, '#contact')}
             className={cn(buttonVariants({ size: 'sm' }), 'hidden gap-1.5 md:inline-flex')}
           >
-            <span>যোগাযোগ </span>
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>যোগাযোগ করুন</span>
+            {/* <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /> */}
           </Link>
 
           {/* Mobile Menu Button */}
@@ -192,69 +198,96 @@ export function Navbar() {
             type="button"
             onClick={handleToggleMobileMenu}
             aria-expanded={isMobileMenuOpen}
+            aria-controls={MOBILE_MENU_ID}
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             className="flex size-9 items-center justify-center rounded-lg border border-border/50 text-foreground transition-colors hover:bg-muted md:hidden"
           >
-            {isMobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {/* Both icons stay mounted and cross-fade with a quarter turn, instead of swapping instantly. */}
+            <span className="relative size-5" aria-hidden="true">
+              <Menu
+                className={cn(
+                  MENU_ICON_CLASS_NAME,
+                  isMobileMenuOpen && 'scale-50 rotate-90 opacity-0'
+                )}
+              />
+              <X
+                className={cn(
+                  MENU_ICON_CLASS_NAME,
+                  !isMobileMenuOpen && 'scale-50 -rotate-90 opacity-0'
+                )}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
-      {isMobileMenuOpen && (
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-border/50 bg-background/95 shadow-2xl backdrop-blur-xl md:hidden">
-          <div className="mx-auto flex max-w-md flex-col gap-4 p-6">
-            <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-              {PUBLIC_NAV_ITEMS.map((item) => {
-                const isActive = isNavItemActive(item.href, pathname, isHome, activeSection);
-                return (
-                  <Link
-                    key={item.href}
-                    href={resolvePublicHref(item.href, isHome)}
-                    onClick={(event) => handleNavLinkClick(event, item.href)}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={cn(
-                      'group relative flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors',
-                      isActive
-                        ? 'bg-muted font-semibold text-foreground'
-                        : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-                    )}
-                  >
-                    <div className="relative flex flex-col">
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span
-                          className="mt-1 h-0.5 w-6 rounded-full bg-primary"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                    <ArrowUpRight
+      {/*
+        Mobile Menu Dropdown: always mounted so it can animate both ways.
+        Height animates from 0fr to 1fr (a CSS grid trick that works without knowing the real height).
+        `inert` keeps the closed menu out of Tab order and screen readers.
+      */}
+      <div
+        id={MOBILE_MENU_ID}
+        inert={!isMobileMenuOpen}
+        className={cn(
+          'grid transition-[grid-template-rows,opacity,box-shadow] duration-(--motion-duration-base) ease-out-soft md:hidden',
+          isMobileMenuOpen ? 'grid-rows-[1fr] opacity-100 shadow-2xl' : 'grid-rows-[0fr] opacity-0'
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-border/50 bg-background/95 backdrop-blur-xl">
+            <div className="mx-auto flex max-w-md flex-col gap-4 p-6">
+              <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+                {PUBLIC_NAV_ITEMS.map((item) => {
+                  const isActive = isNavItemActive(item.href, pathname, isHome, activeSection);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={resolvePublicHref(item.href, isHome)}
+                      onClick={(event) => handleNavLinkClick(event, item.href)}
+                      aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        'size-4 transition-transform',
+                        'group relative flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors',
                         isActive
-                          ? 'translate-x-0.5 -translate-y-0.5 text-primary'
-                          : 'text-muted-foreground'
+                          ? 'bg-muted font-semibold text-foreground'
+                          : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                       )}
-                    />
-                  </Link>
-                );
-              })}
-            </nav>
+                    >
+                      <div className="relative flex flex-col">
+                        <span>{item.label}</span>
+                        {isActive && (
+                          <span
+                            className="mt-1 h-0.5 w-6 rounded-full bg-primary"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      <ArrowUpRight
+                        className={cn(
+                          'size-4 transition-transform',
+                          isActive
+                            ? 'translate-x-0.5 -translate-y-0.5 text-primary'
+                            : 'text-muted-foreground'
+                        )}
+                      />
+                    </Link>
+                  );
+                })}
+              </nav>
 
-            <div className="flex flex-col gap-3 pt-2">
-              <Link
-                href={contactHref}
-                onClick={(event) => handleNavLinkClick(event, '#contact')}
-                className={cn(buttonVariants({ size: 'lg' }), 'w-full justify-center gap-2')}
-              >
-                <span>যোগাযোগ করুন</span>
-                <ArrowUpRight className="size-4" />
-              </Link>
+              <div className="flex flex-col gap-3 pt-2">
+                <Link
+                  href={contactHref}
+                  onClick={(event) => handleNavLinkClick(event, '#contact')}
+                  className={cn(buttonVariants({ size: 'lg' }), 'w-full justify-center gap-2')}
+                >
+                  <span>যোগাযোগ করুন</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

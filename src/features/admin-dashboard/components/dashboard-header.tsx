@@ -2,6 +2,7 @@ import { ExternalLink, ShieldCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { toBengaliDigits } from '@/utils/to-bengali-digits';
 import type { UserRole } from '@/generated/prisma/client';
 
 type TDashboardHeaderProps = {
@@ -21,7 +22,7 @@ export function DashboardHeader({
     <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1>Dashboard</h1>
+          <h1>ড্যাশবোর্ড</h1>
           <span
             className={cn(
               'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium',
@@ -29,12 +30,12 @@ export function DashboardHeader({
             )}
           >
             <ShieldCheck aria-hidden="true" className="size-3.5" />
-            {isSuperAdmin ? 'Super Admin' : 'Admin'}
+            {isSuperAdmin ? 'সুপার অ্যাডমিন' : 'অ্যাডমিন'}
           </span>
         </div>
         <p className="text-base text-muted-foreground">
-          Welcome back, <span className="font-medium text-foreground">{adminName}</span>. Here is
-          what is happening with your listings today.
+          আবার স্বাগতম, <span className="font-medium text-foreground">{adminName}</span>। আজ আপনার
+          লিস্টিংগুলোর সর্বশেষ অবস্থা এখানে দেখুন।
         </p>
       </div>
 
@@ -46,7 +47,7 @@ export function DashboardHeader({
           </span>
           <span className="inline-flex items-center gap-1 font-medium text-foreground">
             <Users aria-hidden="true" className="size-3.5" />
-            {totalAdmins} active Admin
+            {toBengaliDigits(totalAdmins)} জন সক্রিয় অ্যাডমিন
           </span>
         </div>
 
@@ -56,7 +57,7 @@ export function DashboardHeader({
           rel="noreferrer"
           className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
         >
-          View live site
+          লাইভ সাইট দেখুন
           <ExternalLink aria-hidden="true" className="size-4" />
         </Link>
       </div>

@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { createAdmin } from '@/features/admin-accounts/actions/create-admin';
 import {
@@ -13,12 +13,12 @@ import {
   type TCreateAdminValues,
 } from '@/features/admin-accounts/components/admin-account-schema';
 
-const FIELD_CLASS_NAME = 'min-h-11 text-base md:text-base';
-
 export function CreateAdminForm() {
   const [formError, setFormError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const [formKey, setFormKey] = useState(0);
+
   const {
     register,
     handleSubmit,
@@ -61,121 +61,171 @@ export function CreateAdminForm() {
 
     reset(CREATE_ADMIN_DEFAULT_VALUES);
     setFormKey((currentKey) => currentKey + 1);
-    setSuccessMessage('Admin account created.');
+    setSuccessMessage('নতুন অ্যাডমিন অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।');
   }
 
-  const handleFormSubmit = handleSubmit(handleValidSubmit);
+  function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    handleSubmit(handleValidSubmit)(event);
+  }
+
+  function handleTogglePassword() {
+    setShowPassword((prev) => !prev);
+  }
 
   return (
-    <Card>
-      <CardHeader>
-        <h2>Create admin</h2>
-        <CardDescription>
-          New accounts are admins. They cannot manage other accounts.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form key={formKey} className="flex flex-col gap-4" noValidate onSubmit={handleFormSubmit}>
-          {formError ? (
-            <p role="alert" className="text-base text-destructive">
-              {formError}
-            </p>
-          ) : null}
-          {successMessage ? (
-            <p role="status" className="text-base text-foreground">
-              {successMessage}
-            </p>
-          ) : null}
+    <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+      {/* Form Header */}
+      <div className="flex items-center gap-3">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <UserPlus className="size-5" />
+        </div>
+        <div>
+          <h2 className="text-base font-bold text-foreground sm:text-lg">নতুন অ্যাডমিন যোগ করুন</h2>
+          <p className="text-xs text-muted-foreground sm:text-sm">
+            নতুন তৈরি অ্যাকাউন্ট অ্যাডমিন হিসেবে সিস্টেমে প্রবেশ ও কনটেন্ট পরিচালনা করতে পারবে।
+          </p>
+        </div>
+      </div>
 
-          <AccountField
-            id="create-admin-name"
-            label="Name"
-            errorId="create-admin-name-error"
-            errorMessage={errors.name?.message}
+      <form key={formKey} className="flex flex-col gap-4" noValidate onSubmit={handleFormSubmit}>
+        {formError ? (
+          <div
+            role="alert"
+            className="flex items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/10 p-3 text-xs text-destructive sm:text-sm"
           >
+            <AlertCircle className="size-4 shrink-0" />
+            <span>{formError}</span>
+          </div>
+        ) : null}
+
+        {successMessage ? (
+          <div
+            role="status"
+            className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs text-emerald-600 sm:text-sm dark:text-emerald-400"
+          >
+            <CheckCircle2 className="size-4 shrink-0" />
+            <span>{successMessage}</span>
+          </div>
+        ) : null}
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Name Field */}
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="create-admin-name"
+              className="text-xs font-semibold text-foreground sm:text-sm"
+            >
+              পূর্ণ নাম <span className="text-destructive">*</span>
+            </label>
             <Input
               id="create-admin-name"
               type="text"
               autoComplete="name"
+              placeholder="যেমন: জাকিরুল ইসলাম"
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'create-admin-name-error' : undefined}
-              className={FIELD_CLASS_NAME}
+              className="min-h-11 text-base md:text-sm"
               {...register('name')}
             />
-          </AccountField>
+            {errors.name ? (
+              <p id="create-admin-name-error" className="text-xs text-destructive">
+                {errors.name.message}
+              </p>
+            ) : null}
+          </div>
 
-          <AccountField
-            id="create-admin-email"
-            label="Email"
-            errorId="create-admin-email-error"
-            errorMessage={errors.email?.message}
-          >
+          {/* Email Field */}
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="create-admin-email"
+              className="text-xs font-semibold text-foreground sm:text-sm"
+            >
+              ইমেইল ঠিকানা <span className="text-destructive">*</span>
+            </label>
             <Input
               id="create-admin-email"
               type="email"
               autoComplete="off"
+              placeholder="যেমন: admin@nazrulcity.com"
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'create-admin-email-error' : undefined}
-              className={FIELD_CLASS_NAME}
+              className="min-h-11 text-base md:text-sm"
               {...register('email')}
             />
-          </AccountField>
+            {errors.email ? (
+              <p id="create-admin-email-error" className="text-xs text-destructive">
+                {errors.email.message}
+              </p>
+            ) : null}
+          </div>
+        </div>
 
-          <AccountField
-            id="create-admin-password"
-            label="Password"
-            errorId="create-admin-password-error"
-            errorMessage={errors.password?.message}
+        {/* Password Field */}
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="create-admin-password"
+            className="text-xs font-semibold text-foreground sm:text-sm"
           >
+            পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর) <span className="text-destructive">*</span>
+          </label>
+          <div className="relative">
             <Input
               id="create-admin-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
+              placeholder="••••••••"
               disabled={isSubmitting}
               aria-invalid={Boolean(errors.password)}
               aria-describedby={errors.password ? 'create-admin-password-error' : undefined}
-              className={FIELD_CLASS_NAME}
+              className="min-h-11 pr-11 font-mono text-base md:text-sm"
               {...register('password')}
             />
-          </AccountField>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              disabled={isSubmitting}
+              onClick={handleTogglePassword}
+              aria-label={showPassword ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন'}
+              className="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            </Button>
+          </div>
+          {errors.password ? (
+            <p id="create-admin-password-error" className="text-xs text-destructive">
+              {errors.password.message}
+            </p>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              পাসওয়ার্ড সুরক্ষিত রাখুন। এটি অন্য অ্যাডমিনদের সাথে শেয়ার করবেন না।
+            </p>
+          )}
+        </div>
 
-          <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>
-            {isSubmitting ? 'Creating…' : 'Create admin'}
+        {/* Submit Button */}
+        <div className="flex justify-end pt-2">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="min-h-11 w-full gap-2 text-sm font-semibold sm:w-auto"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" />
+                <span>তৈরি হচ্ছে…</span>
+              </>
+            ) : (
+              <>
+                <UserPlus className="size-4" />
+                <span>অ্যাকাউন্ট তৈরি করুন</span>
+              </>
+            )}
           </Button>
-        </form>
-      </CardContent>
-    </Card>
-  );
-}
-
-type TAccountFieldProps = {
-  id: string;
-  label: string;
-  errorId: string;
-  errorMessage?: string;
-  children: ReactNode;
-};
-
-function AccountField({
-  id,
-  label,
-  errorId,
-  errorMessage,
-  children,
-}: Readonly<TAccountFieldProps>) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-base font-medium text-foreground">
-        {label}
-      </label>
-      {children}
-      {errorMessage ? (
-        <p id={errorId} className="text-base text-destructive">
-          {errorMessage}
-        </p>
-      ) : null}
+        </div>
+      </form>
     </div>
   );
 }

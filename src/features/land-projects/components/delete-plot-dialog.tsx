@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Trash2 } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -45,7 +46,9 @@ export function DeletePlotDialog({ plotId, name }: Readonly<TDeletePlotDialogPro
     setIsDeleting(false);
 
     if (!result.ok) {
-      setErrorMessage('message' in result ? result.message : 'That plot could not be deleted.');
+      setErrorMessage(
+        'message' in result ? result.message : 'প্লট প্রকল্পটি মুছে ফেলা সম্ভব হয়নি।'
+      );
       return;
     }
 
@@ -55,31 +58,42 @@ export function DeletePlotDialog({ plotId, name }: Readonly<TDeletePlotDialogPro
 
   return (
     <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
-      <AlertDialogTrigger render={<Button type="button" variant="destructive" />}>
-        Delete
-      </AlertDialogTrigger>
+      <AlertDialogTrigger
+        render={
+          <Button
+            type="button"
+            variant="destructive"
+            size="sm"
+            disabled={isDeleting}
+            className="gap-1.5"
+          >
+            <Trash2 className="size-3.5" />
+            <span>মুছুন</span>
+          </Button>
+        }
+      />
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete this plot?</AlertDialogTitle>
+          <AlertDialogTitle>এই প্লট প্রকল্পটি মুছে ফেলবেন?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently removes {name}. It will disappear from the public plots page. This
-            cannot be undone.
+            এটি স্থায়ীভাবে &ldquo;{name}&rdquo; মুছে ফেলবে এবং পাবলিক ওয়েবসাইট থেকে সরিয়ে দেবে।
+            এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।
           </AlertDialogDescription>
         </AlertDialogHeader>
         {errorMessage ? (
-          <p role="alert" className="text-base text-destructive">
+          <p role="alert" className="text-sm text-destructive">
             {errorMessage}
           </p>
         ) : null}
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>বাতিল</AlertDialogCancel>
           <Button
             type="button"
             variant="destructive"
             disabled={isDeleting}
             onClick={handleConfirmDelete}
           >
-            {isDeleting ? 'Deleting…' : 'Delete plot'}
+            {isDeleting ? 'মুছে ফেলা হচ্ছে…' : 'প্লট মুছুন'}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

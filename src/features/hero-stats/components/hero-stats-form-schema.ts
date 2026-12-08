@@ -8,13 +8,13 @@ function requiredStat(emptyMessage: string) {
     .string()
     .trim()
     .min(1, { error: emptyMessage })
-    .max(20, { error: 'Use 20 characters or fewer.' });
+    .max(20, { error: 'সর্বোচ্চ ২০টি অক্ষর ব্যবহার করুন।' });
 }
 
 export const heroStatsFormSchema = z.object({
-  plotsSold: requiredStat('Enter plots sold.'),
-  happyClients: requiredStat('Enter happy clients.'),
-  propertiesListed: requiredStat('Enter properties listed.'),
+  plotsSold: requiredStat('বিক্রিত প্লটের সংখ্যা দিন।'),
+  happyClients: requiredStat('সন্তুষ্ট গ্রাহকের সংখ্যা দিন।'),
+  propertiesListed: requiredStat('তালিকাভুক্ত সম্পত্তির সংখ্যা দিন।'),
 });
 
 export type THeroStatsFormValues = z.infer<typeof heroStatsFormSchema>;

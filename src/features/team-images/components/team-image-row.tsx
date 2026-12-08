@@ -47,7 +47,7 @@ export function TeamImageRow({
 
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" size="sm" disabled={isFirst} onClick={handleMoveUp}>
-          Move up
+          উপরে নিন
         </Button>
 
         <Button
@@ -57,7 +57,7 @@ export function TeamImageRow({
           disabled={isLast}
           onClick={handleMoveDown}
         >
-          Move down
+          নিচে নিন
         </Button>
 
         <DeleteTeamImageDialog image={image} onDeleted={onDelete} />

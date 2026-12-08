@@ -7,19 +7,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { buttonVariants } from '@/components/ui/button';
 import type { TFaqGroup, TFaqItem } from '@/features/landing-page/constants/faqs';
+import {
+  SEGMENTED_TAB_PANEL_CLASS_NAME,
+  SegmentedTabsList,
+} from '@/features/landing-page/components/segmented-tabs/segmented-tabs';
 import { cn } from '@/lib/utils';
-
-function getCategoryTabClassName(state: { active: boolean }) {
-  return cn(
-    buttonVariants({
-      variant: state.active ? 'secondary' : 'outline',
-      size: 'default',
-    }),
-    'w-full'
-  );
-}
 
 type TFaqTabsProps = {
   groups: readonly TFaqGroup[];
@@ -34,16 +27,17 @@ export function FaqTabs({ groups }: Readonly<TFaqTabsProps>) {
 
   return (
     <Tabs.Root defaultValue={firstGroup.id} className="mt-8 md:mt-10">
-      <Tabs.List className="grid grid-cols-2 gap-2" aria-label="Question type">
-        {groups.map((group) => (
-          <Tabs.Tab key={group.id} value={group.id} className={getCategoryTabClassName}>
-            {group.label}
-          </Tabs.Tab>
-        ))}
-      </Tabs.List>
+      <SegmentedTabsList
+        tabs={groups.map((group) => ({ value: group.id, label: group.label }))}
+        ariaLabel="Question type"
+      />
 
       {groups.map((group) => (
-        <Tabs.Panel key={group.id} value={group.id} className="mt-6">
+        <Tabs.Panel
+          key={group.id}
+          value={group.id}
+          className={cn('mt-6', SEGMENTED_TAB_PANEL_CLASS_NAME)}
+        >
           <FaqAccordion category={group.id} items={group.items} />
         </Tabs.Panel>
       ))}

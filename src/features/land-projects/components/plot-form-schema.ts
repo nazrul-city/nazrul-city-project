@@ -26,9 +26,9 @@ const PLOT_FIELDS = [
 ] as const;
 
 export const PLOT_STATUS_OPTIONS = [
-  { value: 'AVAILABLE', label: 'Available' },
-  { value: 'RESERVED', label: 'Reserved' },
-  { value: 'SOLD', label: 'Sold' },
+  { value: 'AVAILABLE', label: 'বুকিং চলছে (Available)' },
+  { value: 'RESERVED', label: 'সংরক্ষিত (Reserved)' },
+  { value: 'SOLD', label: 'সম্পূর্ণ বিক্রিত (Sold)' },
 ] as const;
 
 function requiredText(emptyMessage: string, max: number) {
@@ -36,47 +36,47 @@ function requiredText(emptyMessage: string, max: number) {
     .string()
     .trim()
     .min(1, { error: emptyMessage })
-    .max(max, { error: `Use ${max} characters or fewer.` });
+    .max(max, { error: `সর্বোচ্চ ${max}টি অক্ষর ব্যবহার করুন।` });
 }
 
 function optionalText(max: number) {
   return z
     .string()
     .trim()
-    .max(max, { error: `Use ${max} characters or fewer.` });
+    .max(max, { error: `সর্বোচ্চ ${max}টি অক্ষর ব্যবহার করুন।` });
 }
 
 function optionalUrl(message: string) {
   return z
     .string()
     .trim()
-    .max(2000, { error: 'Use 2000 characters or fewer.' })
+    .max(2000, { error: 'সর্বোচ্চ ২০০০টি অক্ষর ব্যবহার করুন।' })
     .refine((value) => value.length === 0 || z.string().url().safeParse(value).success, {
       error: message,
     });
 }
 
 export const plotFormSchema = z.object({
-  name: requiredText('Enter a name.', 120),
-  title: requiredText('Enter a title.', 160),
-  slug: requiredText('Enter a slug.', 160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    error: 'Enter a valid slug.',
+  name: requiredText('প্রকল্পের নাম লিখুন।', 120),
+  title: requiredText('প্রকল্পের শিরোনাম লিখুন।', 160),
+  slug: requiredText('স্লাগ লিখুন।', 160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    error: 'সঠিক স্লাগ লিখুন (শুধুমাত্র ছোট হাতের ইংরেজি ও হাইফেন, যেমন: nazrul-green-city)।',
   }),
-  description: requiredText('Enter a description.', 20000),
+  description: requiredText('বিস্তারিত বিবরণ লিখুন।', 20000),
   shortIntro: optionalText(150),
   facilities: facilityListSchema,
-  address: requiredText('Enter an address.', 500),
-  district: requiredText('Enter a district.', 120),
+  address: requiredText('ঠিকানা লিখুন।', 500),
+  district: requiredText('জেলা লিখুন।', 120),
   landmark: optionalText(500),
-  shotangshoPrice: requiredText('Enter a price.', 120),
-  landAreaSize: requiredText('Enter the land area.', 120),
-  driveLink: optionalUrl('Enter a valid drive link.'),
+  shotangshoPrice: requiredText('মূল্য লিখুন।', 120),
+  landAreaSize: requiredText('জমির পরিমাণ লিখুন।', 120),
+  driveLink: optionalUrl('সঠিক ড্রাইভ লিঙ্ক দিন।'),
   youtubeVideoUrl: optionalYoutubeUrlSchema,
-  mapEmbedLink: optionalUrl('Enter a valid map URL.'),
+  mapEmbedLink: optionalUrl('সঠিক গুগল ম্যাপ লিঙ্ক দিন।'),
   specialOffer: optionalText(200),
   published: z.boolean(),
   isFeatured: z.boolean(),
-  status: z.enum(['AVAILABLE', 'RESERVED', 'SOLD'], { error: 'Choose a status.' }),
+  status: z.enum(['AVAILABLE', 'RESERVED', 'SOLD'], { error: 'স্ট্যাটাস নির্বাচন করুন।' }),
   installmentFacility: optionalText(500),
   images: projectImageListSchema,
 });

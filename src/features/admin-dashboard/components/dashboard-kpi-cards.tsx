@@ -2,6 +2,7 @@ import { ArrowRight, Building2, Map, Megaphone, Radio, Sparkles } from 'lucide-r
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { toBengaliDigits } from '@/utils/to-bengali-digits';
 import type { TDashboardKPIs } from '@/features/admin-dashboard/types/dashboard';
 
 type TDashboardKPICardsProps = {
@@ -20,12 +21,12 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Map aria-hidden="true" className="size-4.5" />
             </span>
-            <span className="text-sm font-medium text-muted-foreground">Land projects</span>
+            <span className="text-sm font-medium text-muted-foreground">জমি প্রকল্প</span>
           </div>
           <Link
             href="/admin/land-projects"
             className="text-muted-foreground hover:text-foreground"
-            aria-label="View all land projects"
+            aria-label="সকল জমি প্রকল্প দেখুন"
           >
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
@@ -33,22 +34,22 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
         <CardContent className="flex flex-col gap-3 pt-1">
           <div className="flex items-baseline gap-2">
             <span className="font-heading text-3xl font-bold tracking-tight text-foreground">
-              {kpis.publishedPlots}
+              {toBengaliDigits(kpis.publishedPlots)}
             </span>
             <span className="text-sm text-muted-foreground">
-              published / {kpis.totalPlots} total
+              প্রকাশিত / মোট {toBengaliDigits(kpis.totalPlots)}টি
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="inline-flex items-center gap-1 rounded-md bg-secondary/10 px-2 py-0.5 font-medium text-secondary">
               <span className="size-1.5 rounded-full bg-secondary" />
-              {kpis.availablePlots} available
+              {toBengaliDigits(kpis.availablePlots)} উপলব্ধ
             </span>
             <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground">
-              {kpis.reservedPlots} reserved
+              {toBengaliDigits(kpis.reservedPlots)} সংরক্ষিত
             </span>
             <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground">
-              {kpis.soldPlots} sold
+              {toBengaliDigits(kpis.soldPlots)} বিক্রিত
             </span>
           </div>
         </CardContent>
@@ -61,12 +62,14 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
             <span className="flex size-9 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
               <Building2 aria-hidden="true" className="size-4.5" />
             </span>
-            <span className="text-sm font-medium text-muted-foreground">Apartment flats</span>
+            <span className="text-sm font-medium text-muted-foreground">
+              অ্যাপার্টমেন্ট ফ্ল্যাট
+            </span>
           </div>
           <Link
             href="/admin/flat-projects"
             className="text-muted-foreground hover:text-foreground"
-            aria-label="View all flat projects"
+            aria-label="সকল ফ্ল্যাট প্রকল্প দেখুন"
           >
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
@@ -74,21 +77,21 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
         <CardContent className="flex flex-col gap-3 pt-1">
           <div className="flex items-baseline gap-2">
             <span className="font-heading text-3xl font-bold tracking-tight text-foreground">
-              {kpis.publishedFlats}
+              {toBengaliDigits(kpis.publishedFlats)}
             </span>
             <span className="text-sm text-muted-foreground">
-              published / {kpis.totalFlats} total
+              প্রকাশিত / মোট {toBengaliDigits(kpis.totalFlats)}টি
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="inline-flex items-center gap-1 rounded-md bg-secondary/10 px-2 py-0.5 font-medium text-secondary">
-              {kpis.readyFlats} ready
+              {toBengaliDigits(kpis.readyFlats)} প্রস্তুত
             </span>
             <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 font-medium text-primary">
-              {kpis.underConstructionFlats} building
+              {toBengaliDigits(kpis.underConstructionFlats)} নির্মাণাধীন
             </span>
             <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground">
-              {kpis.upcomingFlats} upcoming
+              {toBengaliDigits(kpis.upcomingFlats)} আসন্ন
             </span>
           </div>
         </CardContent>
@@ -106,12 +109,12 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
             >
               <Megaphone aria-hidden="true" className="size-4.5" />
             </span>
-            <span className="text-sm font-medium text-muted-foreground">Homepage notice</span>
+            <span className="text-sm font-medium text-muted-foreground">হোমপেজ নোটিশ</span>
           </div>
           <Link
             href="/admin/site-notice"
             className="text-muted-foreground hover:text-foreground"
-            aria-label="Manage homepage notice"
+            aria-label="হোমপেজ নোটিশ পরিচালনা করুন"
           >
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
@@ -125,13 +128,13 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
               )}
             >
               <Radio aria-hidden="true" className={cn('size-3', isNoticeLive && 'animate-pulse')} />
-              {isNoticeLive ? 'Live on homepage' : 'Inactive'}
+              {isNoticeLive ? 'হোমপেজে লাইভ' : 'নিষ্ক্রিয়'}
             </span>
           </div>
           <p className="line-clamp-2 text-xs text-muted-foreground">
             {kpis.activeNotice?.message
               ? `“${kpis.activeNotice.message}”`
-              : 'No announcement notice is currently set.'}
+              : 'বর্তমানে কোনো নোটিশ সেট করা নেই।'}
           </p>
         </CardContent>
       </Card>
@@ -143,27 +146,27 @@ export function DashboardKPICards({ kpis }: Readonly<TDashboardKPICardsProps>) {
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Sparkles aria-hidden="true" className="size-4.5" />
             </span>
-            <span className="text-sm font-medium text-muted-foreground">Featured showcases</span>
+            <span className="text-sm font-medium text-muted-foreground">ফিচার্ড প্রকল্প</span>
           </div>
           <Link
             href="/admin/land-projects"
             className="text-muted-foreground hover:text-foreground"
-            aria-label="Manage featured projects"
+            aria-label="ফিচার্ড প্রকল্প পরিচালনা করুন"
           >
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </CardHeader>
         <CardContent className="flex flex-col gap-1.5 pt-1 text-xs">
           <div className="flex items-center justify-between gap-2 border-b border-border/50 pb-1.5">
-            <span className="font-medium text-muted-foreground">Land:</span>
+            <span className="font-medium text-muted-foreground">জমি:</span>
             <span className="max-w-[130px] truncate font-medium text-foreground">
-              {kpis.featuredPlotName ?? 'None pinned'}
+              {kpis.featuredPlotName ?? 'কোনোটি পিন করা নেই'}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2 pt-0.5">
-            <span className="font-medium text-muted-foreground">Flat:</span>
+            <span className="font-medium text-muted-foreground">ফ্ল্যাট:</span>
             <span className="max-w-[130px] truncate font-medium text-foreground">
-              {kpis.featuredFlatName ?? 'None pinned'}
+              {kpis.featuredFlatName ?? 'কোনোটি পিন করা নেই'}
             </span>
           </div>
         </CardContent>
