@@ -31,6 +31,9 @@ overrides:
   # GHSA-cf2h-pxjq-68xw — quadratic compile time for long wildcard patterns
   # ^ (not >=) keeps it on major 11, which glob@14 is built for.
   minimatch: '^11.0.7'
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f — Windows command/argument
+  # injection. Reached via eslint and prisma dev tooling. ^ keeps it on major 7.
+  cross-spawn: '^7.1.1'
   '@hono/node-server@>=2.0.0 <2.1.6': ^2.1.6
   effect@<=3.22.0: ^3.22.1
   hono@<4.13.16: ^4.13.16
